@@ -22,11 +22,28 @@ const MAX_RETURN_FRAMES = 100;
 // True while OnReceiveFocus runs (return from another screen): only then are history changes looked at.
 var bool bReturning;
 
+// The list's scrollbar while UpdateList has detached it for the rest of RefreshData on a return (see RefreshData).
+var UIScrollbar HiddenScrollbar;
+
 simulated function OnReceiveFocus()
 {
 	bReturning = true;
 	super.OnReceiveFocus();
 	bReturning = false;
+}
+
+// RefreshData ends with the UIPersonnel_OnSortFinished event, whose LWOTC listener scrolls the list to the selected row
+// (SetThumbAtPercent(SelectedIndex / (ItemCount - 1))) because the base rebuild deletes the scrollbar, which makes the
+// call a no-op there. On a return the kept scrollbar would animate to that position, so UpdateList detaches it until
+// the event has fired. Something in the event calls UpdateList again, so only a scrollbar still attached is hidden.
+simulated function RefreshData()
+{
+	super.RefreshData();
+	if (HiddenScrollbar != none)
+	{
+		m_kList.Scrollbar = HiddenScrollbar;
+		HiddenScrollbar = none;
+	}
 }
 
 // Units whose rows may be stale after history frames SeenIndex+1 .. Now: units in a frame, owners of items and other
@@ -134,7 +151,6 @@ simulated function UpdateList()
 	local array<int> Changed;
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
-	local float ScrollPercent;
 
 	CurrentData = GetCurrentData();
 	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed)))
@@ -145,8 +161,6 @@ simulated function UpdateList()
 	}
 	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 
-	if (m_kList.Scrollbar != none)
-		ScrollPercent = m_kList.Scrollbar.percent;
 	SelIdx = m_kList.SelectedIndex;
 	m_kList.SetSelectedIndex(-1); // the focused row loses focus, as in ClearItems
 	HQState = class'UIUtilities_Strategy'.static.GetXComHQ();
@@ -199,10 +213,11 @@ simulated function UpdateList()
 	m_kList.Navigator.SetSelected(m_kList.GetItem(SelIdx));
 	Navigator.SetSelected(m_kList);
 
-	// Restoring the selection moves the scrollbar to SelIdx / ItemCount (UIList.NavigatorSelectionChanged); the base
-	// game never sees that jump because its rebuild deletes the scrollbar. Keep the player's scroll position instead.
-	if (m_kList.Scrollbar != none)
-		m_kList.Scrollbar.SetThumbAtPercent(ScrollPercent);
+	if (bReturning && m_kList.Scrollbar != none)
+	{
+		HiddenScrollbar = m_kList.Scrollbar;
+		m_kList.Scrollbar = none;
+	}
 }
 
 simulated function bool SoldierDisabled(StateObjectReference Ref)
