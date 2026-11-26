@@ -6,6 +6,17 @@ class FSL_UIPersonnel_Armory extends UIPersonnel_Armory;
 // History index the list was last built or reconciled at.
 var int SeenIndex;
 
+// What UIPersonnel.SortByStatus reads from a unit. Computed once per unit and sort: the base comparator calls
+// GetPersonnelStatus (string building plus CHL override events) for both units on every comparison.
+struct StatusKey
+{
+	var int ObjectID;
+	var string Status;
+	var bool bShaken;
+	var int MentalState;
+};
+var array<StatusKey> StatusKeys;
+
 // More history frames than this since the last refresh: rebuild everything instead of scanning the frames.
 const MAX_RETURN_FRAMES = 100;
 // True while OnReceiveFocus runs (return from another screen): only then are history changes looked at.
@@ -38,8 +49,14 @@ simulated function bool GetChangedUnits(out array<int> Changed)
 		Frame = History.GetGameStateFromHistory(i);
 		foreach Frame.IterateByClassType(class'XComGameState_BaseObject', Obj)
 		{
-			if (XComGameState_Unit(Obj) != none)
+			Unit = XComGameState_Unit(Obj);
+			if (Unit != none)
+			{
 				Changed.AddItem(Obj.ObjectID);
+				// the frame's own copy: a dismissed unit is gone from the current state, and FireUnit edits the survivor's bonds without a frame
+				if (Unit.HasSoldierBond(BondRef))
+					Changed.AddItem(BondRef.ObjectID);
+			}
 			else if (XComGameState_Item(Obj) != none)
 				Changed.AddItem(XComGameState_Item(Obj).OwnerStateObject.ObjectID);
 			else if (Obj.OwningObjectId > 0)
@@ -54,6 +71,61 @@ simulated function bool GetChangedUnits(out array<int> Changed)
 			Changed.AddItem(BondRef.ObjectID);
 	}
 	return true;
+}
+
+function SortData()
+{
+	local array<StateObjectReference> Data;
+	local StateObjectReference Ref;
+	local StatusKey Key;
+	local XComGameState_Unit Unit;
+
+	if (m_eSortType != ePersonnelSoldierSortType_Status)
+	{
+		super.SortData();
+		return;
+	}
+	StatusKeys.Length = 0;
+	Data = GetCurrentData();
+	foreach Data(Ref)
+	{
+		Unit = XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(Ref.ObjectID));
+		Key.ObjectID = Ref.ObjectID;
+		Key.Status = class'UIUtilities_Strategy'.static.GetPersonnelStatus(Unit);
+		Key.bShaken = Unit.bIsShaken;
+		Key.MentalState = Unit.GetMentalState();
+		StatusKeys.AddItem(Key);
+	}
+	SortCurrentData(SortByStatusKeys);
+	StatusKeys.Length = 0;
+	m_bDirtySortHeaders = false;
+	UpdateSortHeaders();
+}
+
+// Same ordering as UIPersonnel.SortByStatus.
+simulated function int SortByStatusKeys(StateObjectReference A, StateObjectReference B)
+{
+	local StatusKey KeyA, KeyB;
+
+	KeyA = StatusKeys[StatusKeys.Find('ObjectID', A.ObjectID)];
+	KeyB = StatusKeys[StatusKeys.Find('ObjectID', B.ObjectID)];
+	if (KeyA.bShaken != KeyB.bShaken)
+	{
+		if (KeyA.bShaken)
+			return m_bFlipSort ? -1 : 1;
+		return m_bFlipSort ? 1 : -1;
+	}
+	if (KeyA.MentalState != KeyB.MentalState)
+	{
+		if (KeyA.MentalState > KeyB.MentalState)
+			return m_bFlipSort ? -1 : 1;
+		return m_bFlipSort ? 1 : -1;
+	}
+	if (KeyA.Status < KeyB.Status)
+		return m_bFlipSort ? -1 : 1;
+	if (KeyA.Status > KeyB.Status)
+		return m_bFlipSort ? 1 : -1;
+	return 0;
 }
 
 simulated function UpdateList()
