@@ -3,23 +3,21 @@
 // UIPersonnel_Armory.UpdateList disables soldiers on covert actions.
 class FSL_UIPersonnel_Armory extends UIPersonnel_Armory;
 
-// The unit state each row was built from or last refreshed from, keyed by unit ObjectID.
-var array<int> RowIDs;
-var array<XComGameState_Unit> RowStates;
+// History index when the list was last built. A row shows data from several objects (weapons, bonds, ...), so any
+// history change means a full rebuild; only unchanged-history refreshes (sorts, filter mods) reconcile rows.
+var int BuiltAtIndex;
 
 simulated function UpdateList()
 {
 	local array<StateObjectReference> CurrentData;
 	local UIPersonnel_ListItem Row;
-	local XComGameState_Unit Unit;
-	local bool bDisabled;
-	local int i, j, SelIdx, Idx;
+	local int i, j, SelIdx;
 
 	CurrentData = GetCurrentData();
-	if (m_kList.itemCount == 0 || CurrentData.Length == 0)
+	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || BuiltAtIndex != `XCOMHISTORY.GetCurrentHistoryIndex())
 	{
 		super.UpdateList();
-		TrackRows();
+		BuiltAtIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 		return;
 	}
 
@@ -36,43 +34,27 @@ simulated function UpdateList()
 
 	for (i = 0; i < CurrentData.Length; i++)
 	{
-		Row = FindRow(CurrentData[i].ObjectID);
-		Unit = XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(CurrentData[i].ObjectID));
-		if (Row == none)
+		if (FindRow(CurrentData[i].ObjectID) != none)
+			continue;
+		// as CHL PopulateListInstantly
+		if (m_eListType == eUIPersonnel_Soldiers || m_eCurrentTab == eUIPersonnel_Soldiers)
 		{
-			// as CHL PopulateListInstantly
-			if (m_eListType == eUIPersonnel_Soldiers || m_eCurrentTab == eUIPersonnel_Soldiers)
-			{
-				Row = Spawn(class'UIPersonnel_SoldierListItem', m_kList.itemContainer);
-				Row.InitListItem(CurrentData[i]);
-				Row.SetDisabled(SoldierDisabled(CurrentData[i]));
-			}
-			else if (m_eListType == eUIPersonnel_Deceased || m_eCurrentTab == eUIPersonnel_Deceased)
-			{
-				Row = Spawn(class'UIPersonnel_DeceasedListItem', m_kList.itemContainer);
-				Row.InitListItem(CurrentData[i]);
-			}
-			else
-			{
-				Row = Spawn(class'UIPersonnel_ListItem', m_kList.itemContainer);
-				Row.InitListItem(CurrentData[i]);
-			}
-			if (Unit.IsOnCovertAction())
-				Row.SetDisabled(true);
+			Row = Spawn(class'UIPersonnel_SoldierListItem', m_kList.itemContainer);
+			Row.InitListItem(CurrentData[i]);
+			Row.SetDisabled(SoldierDisabled(CurrentData[i]));
+		}
+		else if (m_eListType == eUIPersonnel_Deceased || m_eCurrentTab == eUIPersonnel_Deceased)
+		{
+			Row = Spawn(class'UIPersonnel_DeceasedListItem', m_kList.itemContainer);
+			Row.InitListItem(CurrentData[i]);
 		}
 		else
 		{
-			bDisabled = Unit.IsOnCovertAction() || (IsSoldierList() && SoldierDisabled(CurrentData[i]));
-			Idx = RowIDs.Find(CurrentData[i].ObjectID);
-			if (Idx == INDEX_NONE || RowStates[Idx] != Unit)
-			{
-				Row.UpdateData();
-				`XEVENTMGR.TriggerEvent('FSL_RowRefreshed', Row, self); // for tests
-				Row.SetDisabled(bDisabled);
-			}
-			else if (Row.IsDisabled != bDisabled)
-				Row.SetDisabled(bDisabled);
+			Row = Spawn(class'UIPersonnel_ListItem', m_kList.itemContainer);
+			Row.InitListItem(CurrentData[i]);
 		}
+		if (XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(CurrentData[i].ObjectID)).IsOnCovertAction())
+			Row.SetDisabled(true);
 	}
 
 	// Put the rows in data order. SwapChildren also swaps the navigator's controls (CHL issue 47).
@@ -90,13 +72,6 @@ simulated function UpdateList()
 	m_kList.SetSelectedIndex(SelIdx);
 	m_kList.Navigator.SetSelected(m_kList.GetItem(SelIdx));
 	Navigator.SetSelected(m_kList);
-
-	TrackRows();
-}
-
-simulated function bool IsSoldierList()
-{
-	return m_eListType == eUIPersonnel_Soldiers || m_eCurrentTab == eUIPersonnel_Soldiers;
 }
 
 simulated function bool SoldierDisabled(StateObjectReference Ref)
@@ -116,18 +91,4 @@ simulated function UIPersonnel_ListItem FindRow(int UnitID)
 			return Row;
 	}
 	return none;
-}
-
-simulated function TrackRows()
-{
-	local int i, ID;
-
-	RowIDs.Length = 0;
-	RowStates.Length = 0;
-	for (i = 0; i < m_kList.itemCount; i++)
-	{
-		ID = UIPersonnel_ListItem(m_kList.GetItem(i)).UnitRef.ObjectID;
-		RowIDs.AddItem(ID);
-		RowStates.AddItem(XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(ID)));
-	}
 }
