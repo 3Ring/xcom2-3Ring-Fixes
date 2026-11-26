@@ -52,6 +52,8 @@ simulated function UpdateList()
 {
 	local UIPersonnel_ListItem Row;
 	local XComGameState_LWPersistentSquad SquadState;
+	local float RowAlpha;
+	local bool RowDisabled;
 	local int i, Key;
 
 	Key = CurrentSquadSelection * 2 + (bViewUnassignedSoldiers ? 1 : 0);
@@ -66,16 +68,16 @@ simulated function UpdateList()
 		return;
 	}
 
-	// The base pass again, on rows that may carry the state of an earlier squad or view: reset, then apply.
+	// The base pass again, on rows that may carry the state of an earlier squad or view: set each row's target, only where it differs.
 	SquadState = GetCurrentSquad();
 	for (i = 0; i < m_kList.itemCount; i++)
 	{
 		Row = UIPersonnel_ListItem(m_kList.GetItem(i));
-		Row.SetAlpha(100);
-		Row.SetDisabled(R().TutorialDisabled(Row.UnitRef));
-		if (SquadState != none && SquadState.IsDeployedOnMission() && !SquadState.IsSoldierOnMission(Row.UnitRef))
-			Row.SetAlpha(30);
-		if (!CanTransferSoldier(Row.UnitRef))
-			Row.SetDisabled(true);
+		RowAlpha = (SquadState != none && SquadState.IsDeployedOnMission() && !SquadState.IsSoldierOnMission(Row.UnitRef)) ? 30.0 : 100.0;
+		RowDisabled = R().TutorialDisabled(Row.UnitRef) || !CanTransferSoldier(Row.UnitRef);
+		if (Row.Alpha != RowAlpha)
+			Row.SetAlpha(RowAlpha);
+		if (Row.IsDisabled != RowDisabled)
+			Row.SetDisabled(RowDisabled);
 	}
 }
