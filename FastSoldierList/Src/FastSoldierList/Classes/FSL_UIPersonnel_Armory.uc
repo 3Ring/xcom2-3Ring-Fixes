@@ -205,7 +205,7 @@ simulated function UpdateList()
 	{
 		if (FindRow(CurrentData[i].ObjectID) != none)
 			continue;
-		// as UIPersonnel.PopulateListInstantly (UIPersonnel.uc:386)
+		// as UIPersonnel.PopulateListInstantly (UIPersonnel.uc:391-405)
 		if (m_eListType == eUIPersonnel_Soldiers || m_eCurrentTab == eUIPersonnel_Soldiers)
 		{
 			Row = Spawn(class'UIPersonnel_SoldierListItem', m_kList.itemContainer);
