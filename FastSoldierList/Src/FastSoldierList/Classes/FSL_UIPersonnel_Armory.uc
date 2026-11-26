@@ -24,9 +24,10 @@ var bool bReturning;
 
 // True while RefreshData runs (open, return, sort).
 var bool bRefreshing;
-
-// The list's scrollbar while UpdateList has detached it for the rest of RefreshData (see RefreshData).
-var UIScrollbar HiddenScrollbar;
+// UpdateList calls so far in this RefreshData (the first is the base's, later ones come from the event).
+var int UpdateCalls;
+// True if the first UpdateList of this RefreshData reconciled the rows, so the scrollbar is the one the user scrolled.
+var bool bKept;
 
 simulated function OnReceiveFocus()
 {
@@ -35,23 +36,37 @@ simulated function OnReceiveFocus()
 	bReturning = false;
 }
 
-// RefreshData ends with the UIPersonnel_OnSortFinished event, whose LWOTC listener scrolls the list to the selected row
-// (SetThumbAtPercent(SelectedIndex / (ItemCount - 1))) when the list has a scrollbar. The base rebuild respawns the
-// scrollbar at the top, so there the scroll does not last and the list ends at the top. A reconcile keeps the scrollbar,
-// so the scroll would stick: UpdateList detaches it until the event has fired. A return keeps the scroll position; a
-// sort goes to the top, as the base rebuild does.
+// Both calls: Smooth Scrolling's SetThumbAtPercent skips an unchanged percent and animates otherwise, and the vanilla
+// scrollbar moves its thumb only through it; SetPercent sets position and goal at once and cancels an animation.
+simulated function ScrollTo(float Percent)
+{
+	if (m_kList.Scrollbar != none)
+	{
+		m_kList.Scrollbar.SetThumbAtPercent(Percent);
+		m_kList.Scrollbar.SetPercent(Percent);
+	}
+}
+
+// RefreshData ends with the UIPersonnel_OnSortFinished event, whose LWOTC listener
+// (X2EventListener_Headquarters.OnUIPersonnelDataRefreshed) scrolls the list to the selected row with
+// SetThumbAtPercent(SelectedIndex / (ItemCount - 1)). In stock, CHL's UpdateList respawns the scrollbar at once
+// (ClearItems, then rows added: UIList.RealizeMaskAndScrollbar) and the listener moves it; stock ends at the top only
+// because WOTCFilteredMenus ReapplyFilters (priority 50, inside the same event) rebuilds the list again and discards
+// that scrollbar (two scrollbars spawn per return or sort in stock3.launch.log). On first open, with no filter panel
+// yet, the listener's move lasts (pct -0.0455 in stock3.launch.log). A reconcile keeps its scrollbar, so the move would
+// stick: after the event the position is set again, to the saved percent on a return whose first UpdateList reconciled
+// (bKept), else to the top, as the stock rebuild ends.
 simulated function RefreshData()
 {
+	local float Saved;
+
+	Saved = m_kList.Scrollbar != none ? m_kList.Scrollbar.percent : 0.0;
+	bKept = false;
+	UpdateCalls = 0;
 	bRefreshing = true;
 	super.RefreshData();
 	bRefreshing = false;
-	if (HiddenScrollbar != none)
-	{
-		m_kList.Scrollbar = HiddenScrollbar;
-		HiddenScrollbar = none;
-		if (!bReturning)
-			m_kList.Scrollbar.SetThumbAtPercent(0);
-	}
+	ScrollTo((bReturning && bKept) ? Saved : 0.0);
 }
 
 // Units whose rows may be stale after history frames SeenIndex+1 .. Now: units in a frame, owners of items and other
@@ -160,20 +175,16 @@ simulated function UpdateList()
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
 
-	// A nested call inside the event (WOTCFilteredMenus ReapplyFilters -> ApplyFilters -> UpdateList) gets the list's own
-	// scrollbar back, or removing rows would make the list spawn a second one.
-	if (HiddenScrollbar != none)
-	{
-		m_kList.Scrollbar = HiddenScrollbar;
-		HiddenScrollbar = none;
-	}
 	CurrentData = GetCurrentData();
+	if (bRefreshing)
+		UpdateCalls++;
 	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed)))
 	{
 		super.UpdateList(); // full build, as base
 		SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 		return;
 	}
+	bKept = bKept || (bRefreshing && UpdateCalls == 1);
 	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 
 	SelIdx = m_kList.SelectedIndex;
@@ -228,11 +239,9 @@ simulated function UpdateList()
 	m_kList.Navigator.SetSelected(m_kList.GetItem(SelIdx));
 	Navigator.SetSelected(m_kList);
 
-	if (bRefreshing && m_kList.Scrollbar != none)
-	{
-		HiddenScrollbar = m_kList.Scrollbar;
-		m_kList.Scrollbar = none;
-	}
+	// a reconcile outside RefreshData (a filter Apply or Reset) goes to the top, as the base rebuild does
+	if (!bRefreshing)
+		ScrollTo(0.0);
 }
 
 simulated function bool SoldierDisabled(StateObjectReference Ref)
