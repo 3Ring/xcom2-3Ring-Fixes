@@ -67,6 +67,7 @@ simulated function UpdateList()
 			if (Idx == INDEX_NONE || RowStates[Idx] != Unit)
 			{
 				Row.UpdateData();
+				`XEVENTMGR.TriggerEvent('FSL_RowRefreshed', Row, self); // for tests
 				Row.SetDisabled(bDisabled);
 			}
 			else if (Row.IsDisabled != bDisabled)
