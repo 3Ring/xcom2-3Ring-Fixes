@@ -24,6 +24,7 @@
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Src\FastSoldierList_LWOTC\Classes\FSL_LW_SquadBarracks.uc" />
+    <Content Include="Src\FastSoldierList_LWOTC\Classes\FSL_ArmoryListener.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
 </Project>
