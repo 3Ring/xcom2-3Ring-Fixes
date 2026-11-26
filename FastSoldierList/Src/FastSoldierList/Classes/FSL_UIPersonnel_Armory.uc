@@ -3,23 +3,74 @@
 // UIPersonnel_Armory.UpdateList disables soldiers on covert actions.
 class FSL_UIPersonnel_Armory extends UIPersonnel_Armory;
 
-// History index when the list was last built. A row shows data from several objects (weapons, bonds, ...), so any
-// history change means a full rebuild; only unchanged-history refreshes (sorts, filter mods) reconcile rows.
-var int BuiltAtIndex;
+// History index the list was last built or reconciled at.
+var int SeenIndex;
+
+// More history frames than this since the last refresh: rebuild everything instead of scanning the frames.
+const MAX_RETURN_FRAMES = 100;
+// True while OnReceiveFocus runs (return from another screen): only then are history changes looked at.
+var bool bReturning;
+
+simulated function OnReceiveFocus()
+{
+	bReturning = true;
+	super.OnReceiveFocus();
+	bReturning = false;
+}
+
+// Units whose rows may be stale after history frames SeenIndex+1 .. Now: units in a frame, owners of items and other
+// components in a frame, and the bondmates of all of those. Frames are read with GetGameStateFromHistory(i), whose
+// defaults (eReturnType_Reference, bDelta=true) return the delta state holding just the objects frame i changed.
+simulated function bool GetChangedUnits(out array<int> Changed)
+{
+	local XComGameStateHistory History;
+	local XComGameState Frame;
+	local XComGameState_BaseObject Obj;
+	local XComGameState_Unit Unit;
+	local StateObjectReference BondRef;
+	local int i, n;
+
+	History = `XCOMHISTORY;
+	if (History.GetCurrentHistoryIndex() - SeenIndex > MAX_RETURN_FRAMES)
+		return false;
+	for (i = SeenIndex + 1; i <= History.GetCurrentHistoryIndex(); i++)
+	{
+		Frame = History.GetGameStateFromHistory(i);
+		foreach Frame.IterateByClassType(class'XComGameState_BaseObject', Obj)
+		{
+			if (XComGameState_Unit(Obj) != none)
+				Changed.AddItem(Obj.ObjectID);
+			else if (XComGameState_Item(Obj) != none)
+				Changed.AddItem(XComGameState_Item(Obj).OwnerStateObject.ObjectID);
+			else if (Obj.OwningObjectId > 0)
+				Changed.AddItem(Obj.OwningObjectId);
+		}
+	}
+	n = Changed.Length;
+	for (i = 0; i < n; i++)
+	{
+		Unit = XComGameState_Unit(History.GetGameStateForObjectID(Changed[i]));
+		if (Unit != none && Unit.HasSoldierBond(BondRef))
+			Changed.AddItem(BondRef.ObjectID);
+	}
+	return true;
+}
 
 simulated function UpdateList()
 {
 	local array<StateObjectReference> CurrentData;
+	local array<int> Changed;
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
 
 	CurrentData = GetCurrentData();
-	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || BuiltAtIndex != `XCOMHISTORY.GetCurrentHistoryIndex())
+	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed)))
 	{
-		super.UpdateList();
-		BuiltAtIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
+		super.UpdateList(); // full build, as base
+		SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 		return;
 	}
+	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 
 	SelIdx = m_kList.SelectedIndex;
 	m_kList.SetSelectedIndex(-1); // the focused row loses focus, as in ClearItems
@@ -28,8 +79,8 @@ simulated function UpdateList()
 	for (i = m_kList.itemCount - 1; i >= 0; i--)
 	{
 		Row = UIPersonnel_ListItem(m_kList.GetItem(i));
-		if (CurrentData.Find('ObjectID', Row.UnitRef.ObjectID) == INDEX_NONE)
-			Row.Remove();
+		if (CurrentData.Find('ObjectID', Row.UnitRef.ObjectID) == INDEX_NONE || Changed.Find(Row.UnitRef.ObjectID) != INDEX_NONE)
+			Row.Remove(); // changed units are respawned below
 	}
 
 	for (i = 0; i < CurrentData.Length; i++)
