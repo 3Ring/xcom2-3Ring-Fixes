@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 BUILT = Path(r"D:\Program Files (x86)\Steam\steamapps\common\XCOM 2\XCom2-WarOfTheChosen\XComGame\Mods")
-LOCAL_MODS = Path(r"D:\XCOM2-LocalMods")  # listed in AML's ModPaths (D:\Program Files (x86)\settings.json)
+LOCAL_MODS = Path(r"D:\XCOM2-LocalMods")  # a mod path in AML's Settings (AML in use: C:\xcom2)
 MODS = ["FastSoldierList", "FastSoldierList_LWOTC"]
 
 
