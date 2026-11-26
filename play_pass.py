@@ -21,6 +21,7 @@ INIS = [CONFIG / "XComModOptions.ini", CONFIG / "XComEngine.ini"]
 ENGINE_INI = CONFIG / "XComEngine.ini"
 MOD_OPTIONS = CONFIG / "XComModOptions.ini"
 LOG = USER / "Logs" / "Launch.log"
+MODS = ["FastSoldierList", "FastSoldierList_LWOTC"]
 
 CHECKLIST = """
   Load a Geoscape save from your current campaign, go to the Armory soldier list.
@@ -35,7 +36,13 @@ CHECKLIST = """
        Do it again after changing that soldier's gear, and with a WOTCFilteredMenus filter active.
     7b. Scroll down, then sort by a column (mouse and controller): the list snaps to the top, no animated scroll.
     7c. Apply a filter while scrolled down: the list goes to the top.
-    8. Squad Management and Squad Select soldier lists still work as before.
+    8. Squad Select soldier list still works as before.
+  Squad Management (Living Quarters > Squads, or from Squad Select), with the LWOTC add-on:
+    9. Sort by several columns, both directions, on a squad and on Unassigned: each sort is instant, rows are right.
+    10. Switch squads and back to Unassigned: the right soldiers each time.
+    11. Transfer a soldier into a squad and back: lists update; greyed-out (not transferable) soldiers stay greyed.
+    12. With a squad on a mission (infiltrating): soldiers not on the mission are dimmed, also after sorting.
+    13. Scroll down in Unassigned, open a soldier, back out: the list stays put; sort: it snaps to the top.
   New saves you make are kept; saves that existed before are put back as they were.
 """
 
@@ -60,7 +67,7 @@ def main():
         shutil.copytree(SAVES, BACKUP / "SaveData")
         print(f"  Backed up {len(list(SAVES.iterdir()))} save files.")
 
-        ask("Step 2: point the game at the local Mods folder (after the Workshop one) and enable FastSoldierList")
+        ask("Step 2: point the game at the local Mods folder (after the Workshop one) and enable " + " and ".join(MODS))
         text = ENGINE_INI.read_bytes().decode()
         section = "[Engine.DownloadableContentEnumerator]\r\n"
         end = text.index("\r\n\r\n", text.index(section)) + 2
@@ -68,10 +75,11 @@ def main():
         print("  Added: " + LOCAL_MODS_LINE.strip())
         options = MOD_OPTIONS.read_bytes().decode()
         section = "[Engine.XComModOptions]\r\n"
-        if "ActiveMods=FastSoldierList\r\n" not in options:
-            options = options.replace(section, section + "ActiveMods=FastSoldierList\r\n", 1)
-            MOD_OPTIONS.write_bytes(options.encode())
-        print("  Enabled: FastSoldierList")
+        for mod in MODS:
+            if f"ActiveMods={mod}\r\n" not in options:
+                options = options.replace(section, section + f"ActiveMods={mod}\r\n", 1)
+        MOD_OPTIONS.write_bytes(options.encode())
+        print("  Enabled: " + ", ".join(MODS))
 
         ask("Step 3: launch XCOM 2 and play. This window waits until you quit the game.")
         print(CHECKLIST)
