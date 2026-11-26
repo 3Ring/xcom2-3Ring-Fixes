@@ -31,7 +31,10 @@ CHECKLIST = """
     4. Open a soldier, change nothing, back out: the list comes back instantly and unchanged.
     5. Open a soldier, attach a weapon upgrade or swap gear, back out: that soldier's stats show the change.
     6. WOTCFilteredMenus: apply a filter, then reset it: the right soldiers are listed.
-    7. Scroll down, then sort: note where the list ends up (it may now keep the scroll position).
+    7. Scroll halfway, open a soldier, back out: the list stays exactly where it was (no scroll).
+       Do it again after changing that soldier's gear, and with a WOTCFilteredMenus filter active.
+    7b. Scroll down, then sort by a column (mouse and controller): the list snaps to the top, no animated scroll.
+    7c. Apply a filter while scrolled down: the list goes to the top.
     8. Squad Management and Squad Select soldier lists still work as before.
   New saves you make are kept; saves that existed before are put back as they were.
 """
