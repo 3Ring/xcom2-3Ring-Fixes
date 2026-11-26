@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>c41e9a07-3b52-4d68-8e1f-6a0b7d2c9f13</Guid>
+    <Name>Fast Soldier List - LWOTC</Name>
+    <Description>Keeps the rows of LWOTC's Squad Management soldier list when sorting or returning focus instead of rebuilding them. Requires FastSoldierList and LWOTC.</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>FastSoldierList_LWOTC</AssemblyName>
+    <RootNamespace>FastSoldierList_LWOTC</RootNamespace>
+    <ProjectGuid>{e7a25b90-4d16-4c83-b2f7-1d8c05a3e964}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\FastSoldierList_LWOTC\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGame.ini" />
+    <Content Include="Src\FastSoldierList_LWOTC\Classes\FSL_LW_SquadBarracks.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>
