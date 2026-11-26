@@ -22,7 +22,10 @@ const MAX_RETURN_FRAMES = 100;
 // True while OnReceiveFocus runs (return from another screen): only then are history changes looked at.
 var bool bReturning;
 
-// The list's scrollbar while UpdateList has detached it for the rest of RefreshData on a return (see RefreshData).
+// True while RefreshData runs (open, return, sort).
+var bool bRefreshing;
+
+// The list's scrollbar while UpdateList has detached it for the rest of RefreshData (see RefreshData).
 var UIScrollbar HiddenScrollbar;
 
 simulated function OnReceiveFocus()
@@ -33,16 +36,21 @@ simulated function OnReceiveFocus()
 }
 
 // RefreshData ends with the UIPersonnel_OnSortFinished event, whose LWOTC listener scrolls the list to the selected row
-// (SetThumbAtPercent(SelectedIndex / (ItemCount - 1))) because the base rebuild deletes the scrollbar, which makes the
-// call a no-op there. On a return the kept scrollbar would animate to that position, so UpdateList detaches it until
-// the event has fired. Something in the event calls UpdateList again, so only a scrollbar still attached is hidden.
+// (SetThumbAtPercent(SelectedIndex / (ItemCount - 1))) when the list has a scrollbar. The base rebuild respawns the
+// scrollbar at the top, so there the scroll does not last and the list ends at the top. A reconcile keeps the scrollbar,
+// so the scroll would stick: UpdateList detaches it until the event has fired. A return keeps the scroll position; a
+// sort goes to the top, as the base rebuild does.
 simulated function RefreshData()
 {
+	bRefreshing = true;
 	super.RefreshData();
+	bRefreshing = false;
 	if (HiddenScrollbar != none)
 	{
 		m_kList.Scrollbar = HiddenScrollbar;
 		HiddenScrollbar = none;
+		if (!bReturning)
+			m_kList.Scrollbar.SetThumbAtPercent(0);
 	}
 }
 
@@ -152,6 +160,13 @@ simulated function UpdateList()
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
 
+	// A nested call inside the event (WOTCFilteredMenus ReapplyFilters -> ApplyFilters -> UpdateList) gets the list's own
+	// scrollbar back, or removing rows would make the list spawn a second one.
+	if (HiddenScrollbar != none)
+	{
+		m_kList.Scrollbar = HiddenScrollbar;
+		HiddenScrollbar = none;
+	}
 	CurrentData = GetCurrentData();
 	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed)))
 	{
@@ -213,7 +228,7 @@ simulated function UpdateList()
 	m_kList.Navigator.SetSelected(m_kList.GetItem(SelIdx));
 	Navigator.SetSelected(m_kList);
 
-	if (bReturning && m_kList.Scrollbar != none)
+	if (bRefreshing && m_kList.Scrollbar != none)
 	{
 		HiddenScrollbar = m_kList.Scrollbar;
 		m_kList.Scrollbar = none;
