@@ -134,6 +134,7 @@ simulated function UpdateList()
 	local array<int> Changed;
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
+	local float ScrollPercent;
 
 	CurrentData = GetCurrentData();
 	if (m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed)))
@@ -144,6 +145,8 @@ simulated function UpdateList()
 	}
 	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 
+	if (m_kList.Scrollbar != none)
+		ScrollPercent = m_kList.Scrollbar.percent;
 	SelIdx = m_kList.SelectedIndex;
 	m_kList.SetSelectedIndex(-1); // the focused row loses focus, as in ClearItems
 	HQState = class'UIUtilities_Strategy'.static.GetXComHQ();
@@ -195,6 +198,11 @@ simulated function UpdateList()
 	m_kList.SetSelectedIndex(SelIdx);
 	m_kList.Navigator.SetSelected(m_kList.GetItem(SelIdx));
 	Navigator.SetSelected(m_kList);
+
+	// Restoring the selection moves the scrollbar to SelIdx / ItemCount (UIList.NavigatorSelectionChanged); the base
+	// game never sees that jump because its rebuild deletes the scrollbar. Keep the player's scroll position instead.
+	if (m_kList.Scrollbar != none)
+		m_kList.Scrollbar.SetThumbAtPercent(ScrollPercent);
 }
 
 simulated function bool SoldierDisabled(StateObjectReference Ref)
