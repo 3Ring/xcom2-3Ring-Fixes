@@ -76,7 +76,7 @@ def main():
         ask("Step 3: launch XCOM 2 and play. This window waits until you quit the game.")
         print(CHECKLIST)
         LOG.unlink(missing_ok=True)
-        subprocess.run([str(GAME / "Binaries" / "Win64" / "XCom2.exe"), "-nostartupmovies"])
+        subprocess.run([str(GAME / "Binaries" / "Win64" / "XCom2.exe"), "-nostartupmovies", "-noRedScreens"])  # same as the mod launcher, which hides redscreen popups
         build = [line for line in LOG.read_text(errors="replace").splitlines() if "(LWOTC) version" in line]
         print("  Game log: " + (build[0].split("Log: ", 1)[-1] if build else "no LWOTC version line found"))
         if build and "built" not in build[0]:
