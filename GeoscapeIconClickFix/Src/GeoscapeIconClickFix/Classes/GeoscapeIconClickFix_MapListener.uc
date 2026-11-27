@@ -5,13 +5,18 @@
 // new UIStrategyMap; a looping timer on the map screen re-hides every item's theAnchor, so new items are caught within RecheckSeconds.
 class GeoscapeIconClickFix_MapListener extends UIScreenListener config(GeoscapeIconClickFix);
 
+`include(GeoscapeIconClickFix\Classes\GeoscapeIconClickFixDbg.uci)
+
 var config bool bFixAnchor;
 var config float RecheckSeconds;
 
 event OnInit(UIScreen Screen)
 {
 	if (!bFixAnchor)
+	{
+		`GICFDbg("GICFDbg: bFixAnchor is off so no anchors are hidden");
 		return;
+	}
 	HideAnchors();
 	Screen.SetTimer(RecheckSeconds, true, nameof(HideAnchors), self);
 }
@@ -23,10 +28,19 @@ function HideAnchors()
 
 	Map = `HQPRES.StrategyMap2D;
 	if (Map == none || Map.ItemContainer == none)
+	{
+		`GICFDbg("GICFDbg: no strategy map or item container so nothing to hide");
 		return;
+	}
 	foreach Map.ItemContainer.ChildPanels(Item)
+	{
 		if (UIStrategyMapItem(Item) != none && Item.bIsInited)
 			Item.Movie.SetVariableBool(string(Item.MCPath) $ ".theAnchor._visible", false);
+		else
+		{
+			`GICFDbg("GICFDbg: skipped panel " $ Item.MCName $ " (map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ")");
+		}
+	}
 }
 
 defaultproperties

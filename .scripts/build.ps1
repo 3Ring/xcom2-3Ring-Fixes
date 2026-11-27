@@ -2,7 +2,7 @@ Param(
     [string] $srcDirectory, # the folder that contains the UltrawideFixes and GeoscapeIconClickFix folders
     [string] $sdkPath,      # the XCOM 2 WOTC SDK
     [string] $gamePath,     # the XCOM 2 WOTC game directory
-    [string] $config        # "default"
+    [string] $config        # "default" or "debug" (defines the debug symbol, enabling the *Dbg log macros)
 )
 
 . (Join-Path (Split-Path $MyInvocation.MyCommand.Path) "X2ModBuildCommon\build_common.ps1")
@@ -16,6 +16,7 @@ try {
     if ($moved) { Move-Item $lwotcStaging $lwotcAside }
     foreach ($mod in "UltrawideFixes", "GeoscapeIconClickFix") {
         $builder = [BuildProject]::new($mod, $srcDirectory, $sdkPath, $gamePath)
+        if ($config -eq "debug") { $builder.EnableDebug() }
         $builder.InvokeBuild()
     }
 } finally {
