@@ -1,0 +1,5 @@
+[mod]
+publishedFileId=0
+Title=UI Click Fix
+Description=Stops UI clicks from also clicking the world behind them at ultrawide resolutions.
+requiresTags=

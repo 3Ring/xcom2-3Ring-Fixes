@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>c2e8a7d4-3b61-4f0a-8d95-6a1e4b7c0d23</Guid>
+    <Name>UI Click Fix</Name>
+    <Description>Stops UI clicks from also clicking the world behind them at ultrawide resolutions.</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>UIClickFix</AssemblyName>
+    <RootNamespace>UIClickFix</RootNamespace>
+    <ProjectGuid>{e4a1b9c6-7d25-4c38-b0f1-92d3a8e5c716}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\UIClickFix\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComUIClickFix.ini" />
+    <Content Include="Src\UIClickFix\Classes\UIClickFix_Gate.uc" />
+    <Content Include="Src\UIClickFix\Classes\UIClickFix_TacticalInput.uc" />
+    <Content Include="Src\UIClickFix\Classes\UIClickFix_HQInput.uc" />
+    <Content Include="Src\UIClickFix\Classes\X2DownloadableContentInfo_UIClickFix.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>
