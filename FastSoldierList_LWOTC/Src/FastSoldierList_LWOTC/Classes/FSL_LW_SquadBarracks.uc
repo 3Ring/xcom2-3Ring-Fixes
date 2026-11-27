@@ -5,6 +5,8 @@
 // disables units that cannot be transferred (UIPersonnel_SquadBarracks.uc:487-513).
 class FSL_LW_SquadBarracks extends UIPersonnel_SquadBarracks;
 
+`include(FastSoldierList_LWOTC\Classes\FastSoldierList_LWOTCDbg.uci)
+
 var FSL_ListReuse Reuse;
 // The squad selection and view the rows were built for: when they change the members change, so every row is rebuilt.
 var int ListKey;
@@ -59,11 +61,13 @@ simulated function UpdateList()
 	Key = CurrentSquadSelection * 2 + (bViewUnassignedSoldiers ? 1 : 0);
 	if (Key != ListKey)
 	{
+		`FSLLWDbg("FSLLWDbg: squad or view changed (ListKey " $ ListKey $ " -> " $ Key $ ") so the list gets a full rebuild");
 		ListKey = Key;
 		R().bForceFull = true;
 	}
 	if (!R().Reconcile())
 	{
+		`FSLLWDbg("FSLLWDbg: Reconcile returned false so the base full build runs (squad " $ CurrentSquadSelection $ ")");
 		super.UpdateList(); // full build and the dimming pass, as base
 		return;
 	}

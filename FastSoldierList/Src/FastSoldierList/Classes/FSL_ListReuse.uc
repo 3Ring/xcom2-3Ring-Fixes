@@ -5,6 +5,8 @@
 // UIPersonnel.uc:373-374).
 class FSL_ListReuse extends Object;
 
+`include(FastSoldierList\Classes\FastSoldierListDbg.uci)
+
 var UIPersonnel Screen;
 
 // History index the list was last built or reconciled at.
@@ -72,6 +74,7 @@ function float BeginRefresh()
 function EndRefresh(float Saved)
 {
 	bRefreshing = false;
+	`FSLDbg("FSLDbg: scroll " $ ((bReturning && bKept) ? "kept at " $ Saved : "reset to top") $ " after refresh (bReturning=" $ bReturning $ " bKept=" $ bKept $ ")");
 	ScrollTo((bReturning && bKept) ? Saved : 0.0);
 }
 
@@ -89,7 +92,10 @@ function bool GetChangedUnits(out array<int> Changed)
 
 	History = `XCOMHISTORY;
 	if (History.GetCurrentHistoryIndex() - SeenIndex > MAX_RETURN_FRAMES)
+	{
+		`FSLDbg("FSLDbg: too many history frames since last refresh (" $ (History.GetCurrentHistoryIndex() - SeenIndex) $ " > " $ MAX_RETURN_FRAMES $ ") so a full rebuild is needed");
 		return false;
+	}
 	for (i = SeenIndex + 1; i <= History.GetCurrentHistoryIndex(); i++)
 	{
 		Frame = History.GetGameStateFromHistory(i);
@@ -131,7 +137,10 @@ function PrepareStatusKeys()
 
 	StatusKeys.Length = 0;
 	if (Screen.m_eSortType != ePersonnelSoldierSortType_Status)
+	{
+		`FSLDbg("FSLDbg: no status keys prepared because the sort type is not Status (" $ int(Screen.m_eSortType) $ ")");
 		return;
+	}
 	Data = Screen.GetCurrentData();
 	foreach Data(Ref)
 	{
@@ -184,6 +193,7 @@ function bool Reconcile()
 	if (bRefreshing)
 		UpdateCalls++;
 	bFull = bForceFull || Screen.m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed));
+	`FSLDbg("FSLDbg: Reconcile full=" $ bFull $ " (bForceFull=" $ bForceFull $ " itemCount=" $ Screen.m_kList.itemCount $ " dataLength=" $ CurrentData.Length $ " bReturning=" $ bReturning $ " changedUnits=" $ Changed.Length $ ")");
 	bForceFull = false;
 	NewRows.Length = 0;
 	if (bFull)
@@ -249,7 +259,10 @@ function bool Reconcile()
 	// SortData, UpdateList, no event) goes to the top, where the fresh scrollbar of a base rebuild starts
 	// (UIList.ClearItems :226-230; pct 0.0000 on open, stock3.launch.log:3485)
 	if (!bRefreshing)
+	{
+		`FSLDbg("FSLDbg: scroll reset to top (reconcile outside RefreshData)");
 		ScrollTo(0.0);
+	}
 	return true;
 }
 

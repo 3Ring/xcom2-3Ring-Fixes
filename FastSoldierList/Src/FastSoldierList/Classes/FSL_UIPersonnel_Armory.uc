@@ -4,6 +4,8 @@
 // (UIPersonnel_Armory.uc:13-32).
 class FSL_UIPersonnel_Armory extends UIPersonnel_Armory;
 
+`include(FastSoldierList\Classes\FastSoldierListDbg.uci)
+
 var FSL_ListReuse Reuse;
 
 simulated function FSL_ListReuse R()
@@ -19,6 +21,7 @@ simulated function FSL_ListReuse R()
 simulated function OnReceiveFocus()
 {
 	R().bReturning = true;
+	`FSLDbg("FSLDbg: return detected (OnReceiveFocus)");
 	super.OnReceiveFocus();
 	R().bReturning = false;
 }
@@ -42,6 +45,10 @@ function SortData()
 // The base comparator reads each unit's status on every comparison (UIPersonnel.uc:608-617); with keys prepared, use those.
 simulated function int SortByStatus(StateObjectReference A, StateObjectReference B)
 {
+	if (R().StatusKeys.Length == 0)
+	{
+		`FSLDbg("FSLDbg: status sort fell back to the base comparator (no keys prepared)");
+	}
 	return R().StatusKeys.Length > 0 ? R().CompareStatus(A, B) : super.SortByStatus(A, B);
 }
 
@@ -52,6 +59,7 @@ simulated function UpdateList()
 
 	if (!R().Reconcile())
 	{
+		`FSLDbg("FSLDbg: Reconcile fell back to the base full build (Armory UpdateList)");
 		super.UpdateList(); // full build, as base
 		return;
 	}

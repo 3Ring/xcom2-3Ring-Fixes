@@ -2,7 +2,7 @@ Param(
     [string] $srcDirectory, # the folder that contains the FastSoldierList_LWOTC folder
     [string] $sdkPath,      # the XCOM 2 WOTC SDK
     [string] $gamePath,     # the XCOM 2 WOTC game directory
-    [string] $config        # "default"
+    [string] $config        # "default" or "debug" (defines the debug symbol, enabling the *Dbg log macros)
 )
 
 . (Join-Path (Split-Path $MyInvocation.MyCommand.Path) "X2ModBuildCommon\build_common.ps1")
@@ -19,6 +19,7 @@ $moved = Test-Path $lwotcStaging
 try {
     if ($moved) { Move-Item $lwotcStaging $lwotcAside }
     $builder = [BuildProject]::new("FastSoldierList_LWOTC", $srcDirectory, $sdkPath, $gamePath)
+    if ($config -eq "debug") { $builder.EnableDebug() }
     $builder.IncludeSrc((Join-Path $lwotcRepo "LongWarOfTheChosen\Src"))
     $builder.IncludeSrc((Join-Path $lwotcRepo "BetterSecondWaveSupport\Src"))
     $builder.IncludeSrc((Join-Path $srcDirectory "FastSoldierList\Src"))
