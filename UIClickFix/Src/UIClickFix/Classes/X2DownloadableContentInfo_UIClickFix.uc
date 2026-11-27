@@ -1,1 +1,0 @@
-class X2DownloadableContentInfo_UIClickFix extends X2DownloadableContentInfo;

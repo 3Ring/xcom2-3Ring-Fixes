@@ -1,0 +1,1 @@
+class X2DownloadableContentInfo_UltrawideFixes extends X2DownloadableContentInfo;

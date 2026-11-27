@@ -1,4 +1,4 @@
-class UIClickFix_Gate extends Object config(UIClickFix);
+class UltrawideFixes_Gate extends Object config(UltrawideFixes);
 
 var config bool bFixGate;
 

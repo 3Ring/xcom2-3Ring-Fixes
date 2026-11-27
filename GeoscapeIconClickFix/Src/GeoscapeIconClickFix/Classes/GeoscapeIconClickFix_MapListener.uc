@@ -3,7 +3,7 @@
 // click opens the neighbour instead. Hiding it (_visible=false) removes it from Flash hit-testing; the hologram's 3D pick still clicks and hovers.
 // Items are spawned whenever an entity first needs one (UIStrategyMap.GetMapItem), including after the map opens, and each map entry spawns a
 // new UIStrategyMap; a looping timer on the map screen re-hides every item's theAnchor, so new items are caught within RecheckSeconds.
-class UIClickFix_MapListener extends UIScreenListener config(UIClickFix);
+class GeoscapeIconClickFix_MapListener extends UIScreenListener config(GeoscapeIconClickFix);
 
 var config bool bFixAnchor;
 var config float RecheckSeconds;

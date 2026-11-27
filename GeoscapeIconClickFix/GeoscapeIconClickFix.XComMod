@@ -1,0 +1,5 @@
+[mod]
+publishedFileId=0
+Title=Geoscape Icon Click Fix
+Description=Stops a click on one Geoscape map icon from opening a neighbouring icon.
+requiresTags=
