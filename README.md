@@ -12,4 +12,9 @@ At non-16:9 wide resolutions (e.g. 3440x1440 with the WOTC Ultrawide mod), `XCom
 
 ## Geoscape overlapping icons
 
-Placeholder: second part, to be designed by another agent. No code yet.
+On the Geoscape, a click on one map icon can open a neighbouring one, at any resolution. Each map item's Flash clip has a base-game child clip `theAnchor`: an invisible 50x50 hit box below the icon, with no art and no handlers. Where it overlaps a neighbour's 3D hologram, Flash takes the click and the hologram's own world pick is skipped. The mod hides every map item's `theAnchor` (`_visible=false`), which removes it from Flash hit-testing; icons still click and hover through their holograms. No class is overridden: `UIClickFix_MapListener` is a `UIScreenListener` on `UIStrategyMap` that hides the clips when the map opens and then every `RecheckSeconds` on a timer owned by the map screen. The timer catches pins created later (new missions, each new map entry) without depending on any game event; it stops with the screen.
+
+| Setting (`Config/XComUIClickFix.ini`) | Default | Effect |
+|---|---|---|
+| `bFixAnchor` | `true` | `true` hides every map item's `theAnchor`; `false` leaves the Geoscape stock |
+| `RecheckSeconds` | `0.5` | How often the open map re-hides `theAnchor` on pins created since the last pass |

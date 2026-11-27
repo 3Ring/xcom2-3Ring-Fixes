@@ -26,6 +26,7 @@
     <Content Include="Src\UIClickFix\Classes\UIClickFix_Gate.uc" />
     <Content Include="Src\UIClickFix\Classes\UIClickFix_TacticalInput.uc" />
     <Content Include="Src\UIClickFix\Classes\UIClickFix_HQInput.uc" />
+    <Content Include="Src\UIClickFix\Classes\UIClickFix_MapListener.uc" />
     <Content Include="Src\UIClickFix\Classes\X2DownloadableContentInfo_UIClickFix.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
