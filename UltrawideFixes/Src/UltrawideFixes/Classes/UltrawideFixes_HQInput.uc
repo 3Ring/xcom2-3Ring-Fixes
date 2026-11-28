@@ -2,11 +2,21 @@ class UltrawideFixes_HQInput extends XComHeadquartersInput;
 
 `include(UltrawideFixes\Classes\UltrawideFixesDbg.uci)
 
+`if(`isdefined(debug))
+var bool DbgOffLogged; // debug-log dedup only
+`endif
+
 simulated function bool TestMouseConsumedByFlash()
 {
 	if (!class'UltrawideFixes_Gate'.default.bFixGate)
 	{
-		`UWFDbg("UWFDbg: HQInput bFixGate is off so the click gate falls through to super");
+`if(`isdefined(debug))
+		if (!default.DbgOffLogged)
+		{
+			default.DbgOffLogged = true;
+			`UWFDbg("UWFDbg: HQInput bFixGate is off so the click gate falls through to super");
+		}
+`endif
 		return super.TestMouseConsumedByFlash();
 	}
 	if (m_bConsumedByFlashCached == false)

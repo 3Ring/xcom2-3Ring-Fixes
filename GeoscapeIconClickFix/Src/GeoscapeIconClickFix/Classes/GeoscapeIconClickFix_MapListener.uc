@@ -10,6 +10,12 @@ class GeoscapeIconClickFix_MapListener extends UIScreenListener config(GeoscapeI
 var config bool bFixAnchor;
 var config float RecheckSeconds;
 
+`if(`isdefined(debug))
+// debug-log dedup state only
+var bool DbgNoMap;
+var string DbgLastSkip;
+`endif
+
 event OnInit(UIScreen Screen)
 {
 	if (!bFixAnchor)
@@ -29,16 +35,31 @@ function HideAnchors()
 	Map = `HQPRES.StrategyMap2D;
 	if (Map == none || Map.ItemContainer == none)
 	{
-		`GICFDbg("GICFDbg: no strategy map or item container so nothing to hide");
+`if(`isdefined(debug))
+		if (!DbgNoMap)
+		{
+			DbgNoMap = true;
+			`GICFDbg("GICFDbg: no strategy map or item container so nothing to hide");
+		}
+`endif
 		return;
 	}
+`if(`isdefined(debug))
+	DbgNoMap = false;
+`endif
 	foreach Map.ItemContainer.ChildPanels(Item)
 	{
 		if (UIStrategyMapItem(Item) != none && Item.bIsInited)
 			Item.Movie.SetVariableBool(string(Item.MCPath) $ ".theAnchor._visible", false);
 		else
 		{
-			`GICFDbg("GICFDbg: skipped panel " $ Item.MCName $ " (map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ")");
+`if(`isdefined(debug))
+			if (DbgLastSkip != Item.MCName $ "/" $ Item.bIsInited)
+			{
+				DbgLastSkip = Item.MCName $ "/" $ Item.bIsInited;
+				`GICFDbg("GICFDbg: skipped panel " $ Item.MCName $ " (map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ")");
+			}
+`endif
 		}
 	}
 }
