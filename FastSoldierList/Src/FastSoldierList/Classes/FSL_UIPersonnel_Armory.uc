@@ -45,10 +45,12 @@ function SortData()
 // The base comparator reads each unit's status on every comparison (UIPersonnel.uc:608-617); with keys prepared, use those.
 simulated function int SortByStatus(StateObjectReference A, StateObjectReference B)
 {
+`if(`isdefined(debug))
 	if (R().StatusKeys.Length == 0)
 	{
 		`FSLDbg("FSLDbg: status sort fell back to the base comparator (no keys prepared)");
 	}
+`endif
 	return R().StatusKeys.Length > 0 ? R().CompareStatus(A, B) : super.SortByStatus(A, B);
 }
 
