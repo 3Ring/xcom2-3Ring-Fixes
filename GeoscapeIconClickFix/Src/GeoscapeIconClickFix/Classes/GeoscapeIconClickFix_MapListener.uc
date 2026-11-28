@@ -31,6 +31,9 @@ function HideAnchors()
 {
 	local UIStrategyMap Map;
 	local UIPanel Item;
+`if(`isdefined(debug))
+	local string DbgSkips;
+`endif
 
 	Map = `HQPRES.StrategyMap2D;
 	if (Map == none || Map.ItemContainer == none)
@@ -39,6 +42,7 @@ function HideAnchors()
 		if (!DbgNoMap)
 		{
 			DbgNoMap = true;
+			DbgLastSkip = "";
 			`GICFDbg("GICFDbg: no strategy map or item container so nothing to hide");
 		}
 `endif
@@ -54,14 +58,18 @@ function HideAnchors()
 		else
 		{
 `if(`isdefined(debug))
-			if (DbgLastSkip != (string(Item.MCName) $ "/" $ Item.bIsInited))
-			{
-				DbgLastSkip = string(Item.MCName) $ "/" $ Item.bIsInited;
-				`GICFDbg("GICFDbg: skipped panel " $ Item.MCName $ " (map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ")");
-			}
+			DbgSkips $= (string(Item.MCName) $ "(map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ") ");
 `endif
 		}
 	}
+`if(`isdefined(debug))
+	if (DbgSkips != DbgLastSkip)
+	{
+		DbgLastSkip = DbgSkips;
+		if (DbgSkips != "")
+			`GICFDbg("GICFDbg: skipped panels " $ DbgSkips);
+	}
+`endif
 }
 
 defaultproperties
