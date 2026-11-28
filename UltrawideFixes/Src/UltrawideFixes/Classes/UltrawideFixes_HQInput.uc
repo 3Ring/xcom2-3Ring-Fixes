@@ -3,7 +3,7 @@ class UltrawideFixes_HQInput extends XComHeadquartersInput;
 `include(UltrawideFixes\Classes\UltrawideFixesDbg.uci)
 
 `if(`isdefined(debug))
-var bool DbgOffLogged; // debug-log dedup only
+var config bool DbgOffLogged; // debug-log dedup only
 `endif
 
 simulated function bool TestMouseConsumedByFlash()

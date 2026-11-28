@@ -54,9 +54,9 @@ function HideAnchors()
 		else
 		{
 `if(`isdefined(debug))
-			if (DbgLastSkip != Item.MCName $ "/" $ Item.bIsInited)
+			if (DbgLastSkip != (string(Item.MCName) $ "/" $ Item.bIsInited))
 			{
-				DbgLastSkip = Item.MCName $ "/" $ Item.bIsInited;
+				DbgLastSkip = string(Item.MCName) $ "/" $ Item.bIsInited;
 				`GICFDbg("GICFDbg: skipped panel " $ Item.MCName $ " (map item=" $ (UIStrategyMapItem(Item) != none) $ " inited=" $ Item.bIsInited $ ")");
 			}
 `endif

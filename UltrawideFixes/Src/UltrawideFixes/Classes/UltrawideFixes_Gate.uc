@@ -6,8 +6,8 @@ var config bool bFixGate;
 
 `if(`isdefined(debug))
 // debug-log dedup state only: the last values logged, so a per-click line repeats only when its value changes
-var float DbgLastK, DbgLastWidth;
-var bool DbgNoCursor, DbgNoMovie;
+var config float DbgLastK, DbgLastWidth;
+var config bool DbgNoCursor, DbgNoMovie;
 `endif
 
 // The native TestHitPointToFlash reads its point as if the movie were 1920 UI units wide (XComInputBase.uc:203-216 passes m_v2MouseLoc unmapped),
