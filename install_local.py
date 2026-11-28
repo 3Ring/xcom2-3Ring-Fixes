@@ -22,11 +22,12 @@ def main():
     if input(f"\nCopy {', '.join(MODS)} ({MODE}) from\n  {SOURCE}\nto\n  {LOCAL_MODS}\nRun? [y/q] ").strip().lower() != "y":
         raise SystemExit("Stopped.")
     for mod in MODS:
+        shutil.rmtree(LOCAL_MODS / mod, ignore_errors=True)  # exact copy: no stale files (e.g. the other BUILD_MODE) survive
         shutil.copytree(SOURCE / mod, LOCAL_MODS / mod, dirs_exist_ok=True)
         script = LOCAL_MODS / mod / "Script" / f"{mod}.u"
         print(f"  {mod}: {MODE} copied (script built {time.ctime(script.stat().st_mtime)})")
     print("\nDone. Restart AML if it is open so it rescans.")
-    print("After playing, run tools/archive_play_logs.py (the tools folder)")
+    print("After playing, run: python the tools folderarchive_play_logs.py")
 
 
 if __name__ == "__main__":

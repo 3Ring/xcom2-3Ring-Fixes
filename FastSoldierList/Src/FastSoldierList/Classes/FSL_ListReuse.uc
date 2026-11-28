@@ -137,10 +137,7 @@ function PrepareStatusKeys()
 
 	StatusKeys.Length = 0;
 	if (Screen.m_eSortType != ePersonnelSoldierSortType_Status)
-	{
-		`FSLDbg("FSLDbg: no status keys prepared because the sort type is not Status (" $ int(Screen.m_eSortType) $ ")");
 		return;
-	}
 	Data = Screen.GetCurrentData();
 	foreach Data(Ref)
 	{
