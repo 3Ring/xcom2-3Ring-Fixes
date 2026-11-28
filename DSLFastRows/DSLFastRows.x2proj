@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>5d2b8e61-7a34-4c09-b1f8-3e6a9c0d4f27</Guid>
+    <Name>DSL Fast Rows</Name>
+    <Description>Replaces Detailed Soldier Lists row class with a faster subclass.</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>DSLFastRows</AssemblyName>
+    <RootNamespace>DSLFastRows</RootNamespace>
+    <ProjectGuid>{9b14c7d3-2e58-4a6f-8d01-c5f3a7e29b60}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\DSLFastRows\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGame.ini" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>

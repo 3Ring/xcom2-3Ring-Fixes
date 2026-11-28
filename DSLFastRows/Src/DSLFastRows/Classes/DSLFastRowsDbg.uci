@@ -1,0 +1,6 @@
+// Debug-only log macro: `DSLFRDbg(msg) logs under the DSLFastRows category in -config debug builds and expands to nothing in release.
+`if(`isdefined(debug))
+`define DSLFRDbg(msg) `log(`msg,, 'DSLFastRows')
+`else
+`define DSLFRDbg(msg)
+`endif
