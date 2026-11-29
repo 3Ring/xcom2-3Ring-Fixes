@@ -2,7 +2,7 @@
 // when DSL's ini merged first (mod folders load alphabetically within each mod directory). If DSL's line is still there,
 // DSL's row class wins and this mod does nothing. The engine has already read the overrides by now, so they can't be
 // fixed here; instead this DLCInfo takes the DLCIdentifier DSLFastRowsLoadOrder, whose CHModDependency (XComGame.ini)
-// lists DSL as incompatible, and the Highlander's main-menu dependency popup reports it.
+// lists a made-up required mod named for the fix, and the Highlander's main-menu dependency popup reports it.
 class DSLFR_DLCInfo extends X2DownloadableContentInfo;
 
 static event OnPostTemplatesCreated()
