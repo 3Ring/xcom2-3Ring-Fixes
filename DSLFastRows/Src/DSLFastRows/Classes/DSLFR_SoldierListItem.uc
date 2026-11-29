@@ -78,7 +78,7 @@ simulated function RefreshTooltipText()
 	super.RefreshTooltipText();
 }
 
-// bOptimize: DSL's SetUnitStats makes 14 GetUnitStatsValue calls, and each perk/gear add makes CHL's
+// bOptimize: DSL's SetUnitStats makes 12 GetUnitStatsValue calls, and each perk/gear add makes CHL's
 // GetUIStatFromAbilities / GetUIStatFromInventory rebuild the earned abilities, the HQ unlock templates and the
 // inventory with their template lookups. The sources are gathered once per SetUnitStats and each stat sums
 // GetUIStatMarkup over them; the code of GetUIStatFromAbilities / GetUIStatFromInventory (CHL) is copied here, and the
