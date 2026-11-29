@@ -17,6 +17,7 @@
   <Import Project="$(BuildCommonRoot)XCOM2.targets" />
   <ItemGroup>
     <Folder Include="Config\" />
+    <Folder Include="Localization\" />
     <Folder Include="Src\" />
     <Folder Include="Src\DSLFastRows\Classes\" />
   </ItemGroup>
@@ -24,6 +25,7 @@
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Config\XComDSLFastRows.ini" />
+    <Content Include="Localization\DSLFastRows.int" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
 </Project>
