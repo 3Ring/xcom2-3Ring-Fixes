@@ -17,13 +17,17 @@
   <Import Project="$(BuildCommonRoot)XCOM2.targets" />
   <ItemGroup>
     <Folder Include="Config\" />
+    <Folder Include="Localization\" />
     <Folder Include="Src\" />
     <Folder Include="Src\FastSoldierList\Classes\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
+    <Content Include="Localization\FastSoldierList.int" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_DLCInfo.uc" />
     <Content Include="Src\FastSoldierList\Classes\FSL_ListReuse.uc" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_ShellWarning.uc" />
     <Content Include="Src\FastSoldierList\Classes\FSL_UIPersonnel_Armory.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
