@@ -1,3 +1,3 @@
 [DSLFR_ShellWarning]
 strLoadOrderTitle="DSL Fast Rows is inactive"
-strLoadOrderText="Detailed Soldier Lists Redux loads after DSL Fast Rows, so the soldier lists use plain DSL rows and get no speedup. Nothing else is affected.\n\nTo fix it, make DSL load first. The game reads your launcher's mod paths top to bottom, and the mod folders inside each path alphabetically."
+strLoadOrderText="DSL Fast Rows is inactive because it is currently loading BEFORE Detailed Soldier Lists Redux.\n\nDetails on how to fix in description"
