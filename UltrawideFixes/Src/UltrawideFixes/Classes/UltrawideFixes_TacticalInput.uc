@@ -3,7 +3,7 @@ class UltrawideFixes_TacticalInput extends XComTacticalInput;
 `include(UltrawideFixes\Classes\UltrawideFixesDbg.uci)
 
 // Cached hook tuples, see the hooks at the end of this file
-var XComLWTuple TupleConfirm, TupleClick, TupleFreeAim, TuplePathing, TupleHotKey, TupleHotName, TupleTarget, TupleActor, TupleLoot, TupleWaypoint, TupleEndTurn;
+var XComLWTuple TupleConfirm, TupleClick, TupleFreeAim, TuplePathing, TupleLoot, TupleWaypoint, TupleEndTurn;
 
 `if(`isdefined(debug))
 var config bool DbgOffLogged; // debug-log dedup only
@@ -36,9 +36,6 @@ simulated function bool TestMouseConsumedByFlash()
 // Tuples are cached (one per hook) and reset per call, so listeners must not keep a reference.
 // OverrideTargetingMouseConfirm, OverrideClickToPath, OverrideFreeAimUpdate, OverridePathingUpdate: see the README. Added for the squad planner:
 //   OverrideTargetingMouseConfirm also fires for targeting methods that vanilla's mouse click ignores ([2] bool = vanilla would confirm); only for a world click, never a HUD click.
-//   OverrideActivateAbilityByHotKey, OverrideActivateAbilityByName   context the ability container, [2] int ability index in it, [3] bool return. Release only, and only for an ability that exists.
-//   OverrideTargetUnit            context XGUnit (not our team) clicked in the world, [2] bool return. Skips TargetUnit, so no targeting starts.
-//   OverrideClickInteractiveLevelActor   context XComInteractiveLevelActor clicked, [2] bool return. Skips the direct targeting or activation.
 //   OverrideActivateLoot          context active XGUnit, [2] int loot ability ObjectID, [3] int primary target ObjectID, [4] bool return. Skips the loot activation.
 //   OverrideClickToAddOrRemoveWaypoint   context active XGUnit. Skips the waypoint edit (waypoint key + right click, waypoint hold, X key).
 //   OverrideEndTurn               context this input; Back/End/Backspace release. Skips the targeting cancel and PerformEndTurn. The HUD button fires it too, from UltrawideFixes_MouseControls.
@@ -68,14 +65,6 @@ simulated function bool FireOverride(out XComLWTuple Tuple, name EventId, Object
 	return Fire(Tuple);
 }
 
-// A hook with no slots but the return value, in [2]
-simulated function bool FireReturning(out XComLWTuple Tuple, name EventId, Object Context)
-{
-	Prepare(Tuple, EventId, Context, "b");
-	Tuple.Data[2].b = true;
-	return Fire(Tuple);
-}
-
 simulated function bool MouseConfirmOverridden(int ActionMask)
 {
 	local X2TargetingMethod TargetingMethod;
@@ -97,47 +86,6 @@ simulated function bool MouseConfirmOverridden(int ActionMask)
 simulated function bool FreeAimOverridden()
 {
 	return FireOverride(TupleFreeAim, 'OverrideFreeAimUpdate', TacticalHUD().GetTargetingMethod());
-}
-
-simulated function bool HotbarOverridden(out XComLWTuple Tuple, name EventId, int ActionMask, int AbilityIndex)
-{
-	if ((ActionMask & class'UIUtilities_Input'.const.FXS_ACTION_RELEASE) == 0 || AbilityIndex == INDEX_NONE)
-		return false;
-	Prepare(Tuple, EventId, TacticalHUD().m_kAbilityHUD, "ib");
-	Tuple.Data[2].i = AbilityIndex;
-	Tuple.Data[3].b = true;
-	return Fire(Tuple);
-}
-
-simulated function bool ActivateAbilityByHotKey(int ActionMask, int KeyCode)
-{
-	if (HotbarOverridden(TupleHotKey, 'OverrideActivateAbilityByHotKey', ActionMask, TacticalHUD().m_kAbilityHUD.GetAbilityIndexByHotKey(KeyCode)))
-		return TupleHotKey.Data[3].b;
-	return super.ActivateAbilityByHotKey(ActionMask, KeyCode);
-}
-
-simulated function bool ActivateAbilityByName(int ActionMask, name AbilityName)
-{
-	if (HotbarOverridden(TupleHotName, 'OverrideActivateAbilityByName', ActionMask, TacticalHUD().m_kAbilityHUD.GetAbilityIndexByName(AbilityName)))
-		return TupleHotName.Data[3].b;
-	return super.ActivateAbilityByName(ActionMask, AbilityName);
-}
-
-simulated function bool TargetUnit(XGUnit kTargetedUnit)
-{
-	// Vanilla bails with no active unit and for our own team; the hook fires only where it would go on to target
-	if (GetActiveUnit() != none && kTargetedUnit.m_eTeam != XComTacticalController(Outer).m_XGPlayer.m_eTeam
-		&& FireReturning(TupleTarget, 'OverrideTargetUnit', kTargetedUnit))
-		return TupleTarget.Data[2].b;
-	return super.TargetUnit(kTargetedUnit);
-}
-
-simulated function bool ClickInterativeLevelActor(IMouseInteractionInterface MouseTarget)
-{
-	if (XComInteractiveLevelActor(MouseTarget) != none
-		&& FireReturning(TupleActor, 'OverrideClickInteractiveLevelActor', XComInteractiveLevelActor(MouseTarget)))
-		return TupleActor.Data[2].b;
-	return super.ClickInterativeLevelActor(MouseTarget);
 }
 
 // The ActivateAbility call at both success points of ActiveUnit_Moving.ClickLoot (target index 0 for a world click, -1 for a pawn click, as vanilla), which vanilla follows with SetSendGameState(false) and a true return
