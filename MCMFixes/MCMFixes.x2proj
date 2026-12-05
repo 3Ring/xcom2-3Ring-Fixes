@@ -4,6 +4,8 @@
     <Guid>8a6e1495-9353-45cd-a8d2-406444edec9a</Guid>
     <Name>Mod Config Menu Fixes</Name>
     <Description>Fixes for the Mod Config Menu: setting tooltips show, and wider.</Description>
+    <Category>Fixes</Category>
+    <Tags>war of the chosen, ui, bugfix, mod config menu</Tags>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>MCMFixes</AssemblyName>
     <RootNamespace>MCMFixes</RootNamespace>

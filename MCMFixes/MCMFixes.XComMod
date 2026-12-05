@@ -3,3 +3,5 @@ publishedFileId=0
 Title=Mod Config Menu Fixes
 Description=Fixes for the Mod Config Menu, which is no longer maintained: setting tooltips show the first time a mod's page opens and after a setting is disabled and enabled again, and they are wider so long ones read easily. Needs the Mod Config Menu.
 requiresTags=
+Category=Fixes
+Tags=war of the chosen, ui, bugfix, mod config menu

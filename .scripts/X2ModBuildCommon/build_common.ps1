@@ -322,10 +322,14 @@ class BuildProject {
 		}
 		$title = $modProperties.Name
 		$description = $modProperties.Description
+		# Category and Tags (optional) go into the .XComMod too: the Alternative Mod Launcher reads both
+		$extra = ""
+		if ($modProperties.Category) { $extra += "`nCategory=$($modProperties.Category)" }
+		if ($modProperties.Tags) { $extra += "`nTags=$($modProperties.Tags)" }
 		Write-Host "Read."
 
 		Write-Host "Writing mod metadata..."
-		Set-Content "$($this.xcomModPath)" "[mod]`npublishedFileId=$publishedId`nTitle=$title`nDescription=$description`nRequiresXPACK=true"
+		Set-Content "$($this.xcomModPath)" "[mod]`npublishedFileId=$publishedId`nTitle=$title`nDescription=$description`nRequiresXPACK=true$extra"
 		Write-Host "Written."
 
 		# Create CookedPCConsole folder for the mod
