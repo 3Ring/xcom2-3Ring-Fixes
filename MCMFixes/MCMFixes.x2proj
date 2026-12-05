@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Guid>8a6e1495-9353-45cd-a8d2-406444edec9a</Guid>
     <Name>Mod Config Menu Fixes</Name>
-    <Description>Fixes for the Mod Config Menu: setting tooltips show, and wider.</Description>
+    <Description>Fixes for the Mod Config Menu, which is no longer maintained: setting tooltips show the first time a mod's page opens and after a setting is disabled and enabled again, and they are wider so long ones read easily. Needs the Mod Config Menu.</Description>
     <Category>Fixes</Category>
     <Tags>war of the chosen, ui, bugfix, mod config menu</Tags>
     <SteamPublishID>0</SteamPublishID>
