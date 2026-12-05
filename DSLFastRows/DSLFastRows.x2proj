@@ -4,7 +4,7 @@
     <Guid>5d2b8e61-7a34-4c09-b1f8-3e6a9c0d4f27</Guid>
     <Name>DSL Fast Rows</Name>
     <Description>Replaces Detailed Soldier Lists row class with a faster subclass.</Description>
-    <Category>Performance</Category>
+    <Category>local</Category>
     <Tags>war of the chosen, ui, performance</Tags>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>DSLFastRows</AssemblyName>
