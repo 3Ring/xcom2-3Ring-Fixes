@@ -4,6 +4,8 @@
     <Guid>c41e9a07-3b52-4d68-8e1f-6a0b7d2c9f13</Guid>
     <Name>Fast Soldier List - LWOTC</Name>
     <Description>Keeps the rows of LWOTC's Squad Management soldier list when sorting or returning focus instead of rebuilding them. Requires FastSoldierList and LWOTC.</Description>
+    <Category>Performance</Category>
+    <Tags>war of the chosen, lwotc, ui, performance</Tags>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>FastSoldierList_LWOTC</AssemblyName>
     <RootNamespace>FastSoldierList_LWOTC</RootNamespace>

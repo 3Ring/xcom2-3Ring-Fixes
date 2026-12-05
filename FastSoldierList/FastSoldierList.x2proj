@@ -4,6 +4,8 @@
     <Guid>5b0f4c1e-7a3d-4e55-9c0a-2f6d8e1b7a42</Guid>
     <Name>Fast Soldier List</Name>
     <Description>Keeps the Armory soldier list rows when sorting or returning focus instead of rebuilding them.</Description>
+    <Category>Performance</Category>
+    <Tags>war of the chosen, ui, performance</Tags>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>FastSoldierList</AssemblyName>
     <RootNamespace>FastSoldierList</RootNamespace>
