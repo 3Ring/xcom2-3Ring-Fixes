@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>8a6e1495-9353-45cd-a8d2-406444edec9a</Guid>
+    <Name>Mod Config Menu Fixes</Name>
+    <Description>Fixes for the Mod Config Menu: setting tooltips show, and wider.</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>MCMFixes</AssemblyName>
+    <RootNamespace>MCMFixes</RootNamespace>
+    <ProjectGuid>{483fa12d-19a6-415a-85ac-ead4f4c595c5}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\MCMFixes\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComMCMFixes.ini" />
+    <Content Include="Src\MCMFixes\Classes\MCMF_Listener.uc" />
+    <Content Include="Src\MCMFixes\Classes\MCMF_Watcher.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>
