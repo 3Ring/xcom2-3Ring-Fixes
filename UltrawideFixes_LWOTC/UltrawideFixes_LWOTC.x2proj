@@ -4,6 +4,8 @@
     <Guid>a3c81e56-47d2-4b09-9e1a-5f6d0c7b2e84</Guid>
     <Name>Ultrawide Fixes - LWOTC</Name>
     <Description>Gives the squad planner mod the OverrideConfirmAbility and OverrideEndTurn hooks on the LWOTC HUD classes UltrawideFixes does not reach. Requires LWOTC and UltrawideFixes.</Description>
+    <Category>Fixes</Category>
+    <Tags>war of the chosen, lwotc, ui, bugfix, ultrawide</Tags>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>UltrawideFixes_LWOTC</AssemblyName>
     <RootNamespace>UltrawideFixes_LWOTC</RootNamespace>
