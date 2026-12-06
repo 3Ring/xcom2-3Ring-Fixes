@@ -2,7 +2,7 @@
 <Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Guid>5d2b8e61-7a34-4c09-b1f8-3e6a9c0d4f27</Guid>
-    <Name>DSL Fast Rows</Name>
+    <Name>[WOTC] DSL Fast Rows</Name>
     <Description>Replaces Detailed Soldier Lists row class with a faster subclass.</Description>
     <Category>local</Category>
     <Tags>war of the chosen, ui, performance</Tags>
