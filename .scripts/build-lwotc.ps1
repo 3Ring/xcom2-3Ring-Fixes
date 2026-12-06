@@ -25,7 +25,9 @@ try {
     $builder.IncludeSrc((Join-Path $srcDirectory "FastSoldierList\Src"))
     $builder.InvokeBuild()
     # Those ModEditPackages lines exist only so the compiler builds the other packages first; the game would try to load them.
-    $ini = Join-Path $gamePath "XComGame\Mods\FastSoldierList_LWOTC\Config\XComEngine.ini"
+    # In the game's Mods, or in the SDK staging folder when X2_SKIP_GAME_COPY=1 left it there
+    $modsRoot = if ($env:X2_SKIP_GAME_COPY -eq "1") { $sdkPath } else { $gamePath }
+    $ini = Join-Path $modsRoot "XComGame\Mods\FastSoldierList_LWOTC\Config\XComEngine.ini"
     (Get-Content $ini) | Where-Object { $_ -notmatch '^\+ModEditPackages=(?!FastSoldierList_LWOTC$)|^; Build-only' } | Set-Content $ini
 } finally {
     if ($moved) {

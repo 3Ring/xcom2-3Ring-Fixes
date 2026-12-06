@@ -1,0 +1,6 @@
+// Debug-only log macro: `FSLSADbg(msg) logs under the FastSoldierList_SSAAT category in -config debug builds and expands to nothing in release.
+`if(`isdefined(debug))
+`define FSLSADbg(msg) `log(`msg,, 'FastSoldierList_SSAAT')
+`else
+`define FSLSADbg(msg)
+`endif

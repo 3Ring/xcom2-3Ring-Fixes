@@ -703,6 +703,7 @@ class BuildProject {
 
 	[void]_FinalCopy() {
 		# copy all staged files to the actual game's mods folder
+		if ($env:X2_SKIP_GAME_COPY -eq "1") { Write-Host "X2_SKIP_GAME_COPY set: not copying to the game"; return }
 		# TODO: Is the string interpolation required in the robocopy calls?
 		Robocopy.exe "$($this.stagingPath)" "$($this.finalModPath)" *.* $global:def_robocopy_args
 	}
