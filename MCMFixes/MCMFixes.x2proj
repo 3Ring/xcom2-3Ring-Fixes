@@ -2,7 +2,7 @@
 <Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Guid>8a6e1495-9353-45cd-a8d2-406444edec9a</Guid>
-    <Name>Mod Config Menu Fixes</Name>
+    <Name>[WOTC] Mod Config Menu Fixes</Name>
     <Description>Fixes for the Mod Config Menu, which is no longer maintained: setting tooltips show the first time a mod's page opens and after a setting is disabled and enabled again, and they are wider so long ones read easily. Needs the Mod Config Menu.</Description>
     <Category>local</Category>
     <Tags>war of the chosen, ui, bugfix, mod config menu</Tags>
