@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>5b0f4c1e-7a3d-4e55-9c0a-2f6d8e1b7a42</Guid>
+    <Name>Fast Soldier List</Name>
+    <Description>Keeps the rows of the Armory soldier list and the Squad Select soldier picker when sorting or returning focus instead of rebuilding them.</Description>
+    <Category>local</Category>
+    <Tags>war of the chosen, ui, performance</Tags>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>FastSoldierList</AssemblyName>
+    <RootNamespace>FastSoldierList</RootNamespace>
+    <ProjectGuid>{8d3a6f52-1c94-4b7e-a5d0-3e9f7c2b1a60}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Localization\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\FastSoldierList\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGame.ini" />
+    <Content Include="Localization\FastSoldierList.int" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_DLCInfo.uc" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_ListReuse.uc" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_ShellWarning.uc" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_UIPersonnel_Armory.uc" />
+    <Content Include="Src\FastSoldierList\Classes\FSL_UIPersonnel_SquadSelect.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>

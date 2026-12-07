@@ -1,0 +1,6 @@
+// Debug-only log macro: `FSLLWDbg(msg) logs under the FastSoldierList_LWOTC category in -config debug builds and expands to nothing in release.
+`if(`isdefined(debug))
+`define FSLLWDbg(msg) `log(`msg,, 'FastSoldierList_LWOTC')
+`else
+`define FSLLWDbg(msg)
+`endif

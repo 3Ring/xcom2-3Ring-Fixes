@@ -1,0 +1,3 @@
+[FSL_ShellWarning]
+strAddOnTitle="Fast Soldier List: LWOTC add-on missing"
+strAddOnText="Long War of the Chosen is active but Fast Soldier List - LWOTC is not, so soldiers on covert actions stay greyed out in the Armory list, and the Squad Select soldier list does not grey out a second officer or soldiers in other squads.\n\nEnable Fast Soldier List - LWOTC in the launcher."
