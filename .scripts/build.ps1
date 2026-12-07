@@ -14,7 +14,7 @@ $workshop = Join-Path (Split-Path (Split-Path (Split-Path $gamePath))) "workshop
 $lwotcRepo = $env:LWOTC_REPO
 $coreSrc = Join-Path $srcDirectory "3RingFixes\Src"
 $addOnSrc = @{
-    "3RingFixes_LWOTC" = @((Join-Path $lwotcRepo "LongWarOfTheChosen\Src"), (Join-Path $lwotcRepo "BetterSecondWaveSupport\Src"), $coreSrc)
+    "3RingFixes_LWOTC" = @("$lwotcRepo\LongWarOfTheChosen\Src", "$lwotcRepo\BetterSecondWaveSupport\Src", $coreSrc)
     "3RingFixes_SSAAT" = @((Join-Path $workshop "1529472981\Src"), $coreSrc)
     "3RingFixes_DSL"   = @((Join-Path $workshop "2832773856\Src"), $coreSrc)
 }
@@ -32,6 +32,7 @@ try {
     foreach ($key in $wanted) {
         $mod = $names[$key.Trim()]
         if (!$mod) { throw "Unknown mod '$key': use core, lwotc, ssaat, dsl or all" }
+        if ($mod -eq "3RingFixes_LWOTC" -and !$lwotcRepo) { throw "Set LWOTC_REPO to an LWOTC checkout to build the LWOTC add-on" }
         $builder = [BuildProject]::new($mod, $srcDirectory, $sdkPath, $gamePath)
         if ($config -eq "debug") { $builder.EnableDebug() }
         foreach ($src in $addOnSrc[$mod]) { $builder.IncludeSrc($src) }
