@@ -39,28 +39,29 @@ function Build(MCM_API_Instance API, int GameMode)
 	ViewBox = Group.AddCheckbox('bUltrawideView', "Ultrawide view", "The view keeps its height and widens at the sides instead of cropping the top and bottom (what WOTC Ultrawide sets)", class'TRF_Settings'.default.bUltrawideView);
 
 	Group = Page.AddGroup('Geoscape', "Geoscape");
-	GeoscapeBox = Group.AddCheckbox('bGeoscapeIcons', "Icon click fix", "A click on a map icon opens that icon instead of a neighbouring one", class'TRF_Settings'.default.bGeoscapeIcons);
+	GeoscapeBox = Group.AddCheckbox('bGeoscapeIcons', "Icon click fix", "A click on a map icon opens that icon instead of a neighbouring one. Applies the next time the Geoscape opens", class'TRF_Settings'.default.bGeoscapeIcons);
 
 	Group = Page.AddGroup('Lists', "Soldier lists");
 	ListsBox = Group.AddCheckbox('bFastLists', "Fast soldier lists", "Sorting, and coming back to the list, reuse its rows instead of rebuilding them: Armory and Squad Select (Squad Management with the LWOTC add-on, Squad Select At Any Time with the SSAAT add-on)", class'TRF_Settings'.default.bFastLists);
 	DSLBox = Group.AddCheckbox('bFastDSLRows', "Fast Detailed Soldier List rows", "Each row skips work Detailed Soldier Lists repeats. Needs the 3Ring's Bugfixes and Optimizations - DSL add-on", class'TRF_Settings'.default.bFastDSLRows);
 
 	Group = Page.AddGroup('MCM', "Mod Config Menu");
-	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "Setting tooltips show the first time a page opens and after a setting is re-enabled, wrap wider, and keep the text after a stray less-than sign", class'TRF_Settings'.default.bMCMTooltips);
+	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "Setting tooltips show the first time a page opens and after a setting is re-enabled, wrap wider, and keep the text after a stray less-than sign. Applies the next time Mod Config Menu opens", class'TRF_Settings'.default.bMCMTooltips);
 
 	Page.ShowSettings();
 }
 
+// Writes the class defaults, which Apply reads, then saves them: an instance SaveConfig writes the ini but is not known to update the defaults
 function Save(MCM_API_SettingsPage Page)
 {
-	bClickFix = ClickBox.GetValue();
-	bUltrawideView = ViewBox.GetValue();
-	bGeoscapeIcons = GeoscapeBox.GetValue();
-	bFastLists = ListsBox.GetValue();
-	bFastDSLRows = DSLBox.GetValue();
-	bMCMTooltips = TooltipBox.GetValue();
-	bSaved = true;
-	SaveConfig();
+	default.bClickFix = ClickBox.GetValue();
+	default.bUltrawideView = ViewBox.GetValue();
+	default.bGeoscapeIcons = GeoscapeBox.GetValue();
+	default.bFastLists = ListsBox.GetValue();
+	default.bFastDSLRows = DSLBox.GetValue();
+	default.bMCMTooltips = TooltipBox.GetValue();
+	default.bSaved = true;
+	StaticSaveConfig();
 	Apply();
 	class'TRF_Settings'.static.ApplyView();
 }

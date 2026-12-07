@@ -28,9 +28,7 @@
     <Content Include="Config\XComGame.ini" />
     <Content Include="Src\3RingFixes_LWOTC\Classes\3RingFixes_LWOTCDbg.uci" />
     <Content Include="Src\3RingFixes_LWOTC\Classes\TRF_LW_AbilityContainer.uc" />
-    <Content Include="Src\3RingFixes_LWOTC\Classes\TRF_LW_ArmoryListener.uc" />
     <Content Include="Src\3RingFixes_LWOTC\Classes\TRF_LW_MouseControls.uc" />
-    <Content Include="Src\3RingFixes_LWOTC\Classes\TRF_LW_PickerListener.uc" />
     <Content Include="Src\3RingFixes_LWOTC\Classes\TRF_LW_SquadBarracks.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

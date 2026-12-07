@@ -40,6 +40,9 @@
     <Content Include="Src\3RingFixes\Classes\TRF_Hooks.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_ListReuse.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_Listener.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_LWListenerForward.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_LWArmoryForward.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_LWPickerForward.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_MCM.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_MCMTooltipWatcher.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_MouseControls.uc" />

@@ -5,7 +5,7 @@ XCOM 2 WotC mod `3RingFixes`, plus three add-ons for other mods' screens. Every 
 | Package | What | Requires |
 |---|---|---|
 | `3RingFixes` | The fixes below, the MCM page, the hook events | X2WOTC Community Highlander, Mod Config Menu |
-| `3RingFixes_LWOTC` | Fast Squad Management list; the hooks on LWOTC's ability bar and End Turn button; LWOTC's Armory and Squad Select listeners forwarded to this mod's lists | `3RingFixes`, LWOTC |
+| `3RingFixes_LWOTC` | Fast Squad Management list; the hooks on LWOTC's ability bar and End Turn button | `3RingFixes`, LWOTC |
 | `3RingFixes_SSAAT` | Fast lists for Squad Select At Any Time's picker | `3RingFixes`, Squad Select At Any Time |
 | `3RingFixes_DSL` | Fast Detailed Soldier Lists rows (replaces DSL's row override; must load after DSL) | `3RingFixes`, Detailed Soldier Lists Redux |
 
@@ -22,7 +22,7 @@ XCOM 2 WotC mod `3RingFixes`, plus three add-ons for other mods' screens. Every 
 | `bFastDSLRows` | Detailed Soldier Lists rows skip init-time work DSL repeats and gather stat sources once | `3RingFixes_DSL` `TRF_DSL_SoldierListItem` |
 | `bMCMTooltips` | MCM setting tooltips show on a page's first display and after re-enable, wrap at `TooltipWidth`, and escape a stray `<` | `TRF_MCMTooltipWatcher` |
 
-The class overrides stay installed with a toggle off; each overridden function then passes straight to the stock one. Main-menu popups: `TRF_ShellWarning` when LWOTC runs without `3RingFixes_LWOTC` (LWOTC's exact-class listeners miss the overridden lists), `TRF_DSL_ShellWarning` when DSL's override still wins (load order).
+The class overrides stay installed with a toggle off; each overridden function then passes straight to the stock one. A listener on exactly `UIPersonnel_Armory` or `UIPersonnel_SquadSelect` misses the overrides; the core forwards LWOTC's two (`TRF_LWListenerForward`), another mod's would need the same. Main-menu popups: `TRF_ShellWarning` when LWOTC runs without `3RingFixes_LWOTC` (no fast Squad Management, hooks miss LWOTC's HUD classes), `TRF_DSL_ShellWarning` when DSL's override still wins (load order).
 
 ## Hooks for other mods
 
