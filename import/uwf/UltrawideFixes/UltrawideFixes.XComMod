@@ -1,5 +1,0 @@
-[mod]
-publishedFileId=0
-Title=Ultrawide Fixes
-Description=Fixes UI clicks also clicking the world behind them at ultrawide resolutions, and sets the ultrawide aspect ratio (replaces WOTC Ultrawide).
-requiresTags=

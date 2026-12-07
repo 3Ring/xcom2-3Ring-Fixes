@@ -1,1 +1,0 @@
-class X2DownloadableContentInfo_GeoscapeIconClickFix extends X2DownloadableContentInfo;

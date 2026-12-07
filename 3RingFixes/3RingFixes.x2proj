@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>4e79683e-9409-43c1-af99-f0c7b01bd0f2</Guid>
+    <Name>[WOTC] 3Ring&apos;s Bugfixes and Optimizations</Name>
+    <Description>Opt-in fixes, each turned on in the Mod Config Menu: UI clicks falling through to the map at ultrawide resolutions, the ultrawide view, Geoscape icon clicks opening a neighbour, slow soldier lists, and Mod Config Menu tooltips. Also gives other mods hook events on tactical input. Requires the Community Highlander and Mod Config Menu.</Description>
+    <Category>local</Category>
+    <Tags>war of the chosen, ui, bugfix, ultrawide, performance</Tags>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>3RingFixes</AssemblyName>
+    <RootNamespace>3RingFixes</RootNamespace>
+    <ProjectGuid>{b36bfeeb-e1a1-44bc-bec3-6cdbc4cb56bd}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Localization\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\3RingFixes\" />
+    <Folder Include="Src\3RingFixes\Classes\" />
+    <Folder Include="Src\ModConfigMenuAPI\" />
+    <Folder Include="Src\ModConfigMenuAPI\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGame.ini" />
+    <Content Include="Config\XComThreeRingFixes.ini" />
+    <Content Include="Localization\3RingFixes.int" />
+    <Content Include="Src\3RingFixes\Classes\3RingFixesDbg.uci" />
+    <Content Include="Src\3RingFixes\Classes\TRF_AbilityContainer.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_DLCInfo.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_Gate.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_GeoscapeListener.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_HQInput.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_Hooks.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_ListReuse.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_Listener.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_MCM.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_MCMTooltipWatcher.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_MouseControls.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_Settings.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_ShellWarning.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_TacticalInput.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_UIPersonnel_Armory.uc" />
+    <Content Include="Src\3RingFixes\Classes\TRF_UIPersonnel_SquadSelect.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Button.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Checkbox.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Dropdown.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Instance.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Label.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Setting.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_SettingsGroup.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_SettingsPage.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Slider.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Spinner.uc" />
+    <Content Include="Src\ModConfigMenuAPI\MCM_API_CfgHelpers.uci" />
+    <Content Include="Src\ModConfigMenuAPI\MCM_API_Includes.uci" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>

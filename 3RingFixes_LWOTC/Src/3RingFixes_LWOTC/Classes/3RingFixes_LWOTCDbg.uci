@@ -1,0 +1,6 @@
+// Debug-only log macro: `TRFLWDbg(msg) logs under the 3RingFixes_LWOTC category in -config debug builds and expands to nothing in release.
+`if(`isdefined(debug))
+`define TRFLWDbg(msg) `log(`msg,, '3RingFixes_LWOTC')
+`else
+`define TRFLWDbg(msg)
+`endif

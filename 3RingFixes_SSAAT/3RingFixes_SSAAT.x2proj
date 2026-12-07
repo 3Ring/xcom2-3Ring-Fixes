@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>41cbf3fa-9628-49c7-9b2d-c9d652888d0d</Guid>
+    <Name>[WOTC] 3Ring&apos;s Bugfixes and Optimizations - SSAAT</Name>
+    <Description>3Ring&apos;s Bugfixes and Optimizations&apos; fast soldier list for Squad Select At Any Time&apos;s soldier picker. Requires 3Ring&apos;s Bugfixes and Optimizations and Squad Select At Any Time.</Description>
+    <Category>local</Category>
+    <Tags>war of the chosen, ui, performance</Tags>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>3RingFixes_SSAAT</AssemblyName>
+    <RootNamespace>3RingFixes_SSAAT</RootNamespace>
+    <ProjectGuid>{3458604a-390b-496d-b9df-e53ce8943efe}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\3RingFixes_SSAAT\" />
+    <Folder Include="Src\3RingFixes_SSAAT\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGame.ini" />
+    <Content Include="Src\3RingFixes_SSAAT\Classes\3RingFixes_SSAATDbg.uci" />
+    <Content Include="Src\3RingFixes_SSAAT\Classes\TRF_SSAAT_Select.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>

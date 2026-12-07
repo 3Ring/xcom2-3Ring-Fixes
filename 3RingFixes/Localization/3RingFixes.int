@@ -1,0 +1,5 @@
+[TRF_ShellWarning]
+strAddOnTitle="3Ring's Bugfixes and Optimizations: LWOTC add-on missing"
+strAddOnText="Long War of the Chosen is active but 3Ring's Bugfixes and Optimizations - LWOTC is not, so soldiers on covert actions stay greyed out in the Armory list, the Squad Select soldier list does not grey out a second officer or soldiers in other squads, and other mods' hooks miss LWOTC's ability bar and End Turn button.
+
+Enable 3Ring's Bugfixes and Optimizations - LWOTC in the launcher."

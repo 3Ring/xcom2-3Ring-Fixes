@@ -1,0 +1,77 @@
+// The Mod Config Menu page: one checkbox per fix. Saved settings live in the player's XComThreeRingFixesSettings.ini, which this mod does not ship,
+// and Apply copies them over TRF_Settings' defaults, which every fix reads.
+class TRF_MCM extends Object config(ThreeRingFixesSettings);
+
+var config bool bSaved;
+var config bool bClickFix, bUltrawideView, bGeoscapeIcons, bFastLists, bFastDSLRows, bMCMTooltips;
+
+var MCM_API_Checkbox ClickBox, ViewBox, GeoscapeBox, ListsBox, DSLBox, TooltipBox;
+
+static function Apply()
+{
+	if (!default.bSaved)
+		return;
+	class'TRF_Settings'.default.bClickFix = default.bClickFix;
+	class'TRF_Settings'.default.bUltrawideView = default.bUltrawideView;
+	class'TRF_Settings'.default.bGeoscapeIcons = default.bGeoscapeIcons;
+	class'TRF_Settings'.default.bFastLists = default.bFastLists;
+	class'TRF_Settings'.default.bFastDSLRows = default.bFastDSLRows;
+	class'TRF_Settings'.default.bMCMTooltips = default.bMCMTooltips;
+}
+
+function Init(UIScreen Screen)
+{
+	MCM_API(Screen).RegisterClientMod(1, 0, Build);
+}
+
+function Build(MCM_API_Instance API, int GameMode)
+{
+	local MCM_API_SettingsPage Page;
+	local MCM_API_SettingsGroup Group;
+
+	Page = API.NewSettingsPage("3Ring's Bugfixes and Optimizations");
+	Page.SetPageTitle("3Ring's Bugfixes and Optimizations");
+	Page.SetSaveHandler(Save);
+	Page.EnableResetButton(Reset);
+
+	Group = Page.AddGroup('Ultrawide', "Ultrawide");
+	ClickBox = Group.AddCheckbox('bClickFix', "HUD click fix", "At resolutions wider than 16:9, a click on the hotbar or another HUD button stops also clicking the map behind it", class'TRF_Settings'.default.bClickFix);
+	ViewBox = Group.AddCheckbox('bUltrawideView', "Ultrawide view", "The view keeps its height and widens at the sides instead of cropping the top and bottom (what WOTC Ultrawide sets)", class'TRF_Settings'.default.bUltrawideView);
+
+	Group = Page.AddGroup('Geoscape', "Geoscape");
+	GeoscapeBox = Group.AddCheckbox('bGeoscapeIcons', "Icon click fix", "A click on a map icon opens that icon instead of a neighbouring one", class'TRF_Settings'.default.bGeoscapeIcons);
+
+	Group = Page.AddGroup('Lists', "Soldier lists");
+	ListsBox = Group.AddCheckbox('bFastLists', "Fast soldier lists", "Sorting, and coming back to the list, reuse its rows instead of rebuilding them: Armory and Squad Select (Squad Management with the LWOTC add-on, Squad Select At Any Time with the SSAAT add-on)", class'TRF_Settings'.default.bFastLists);
+	DSLBox = Group.AddCheckbox('bFastDSLRows', "Fast Detailed Soldier List rows", "Each row skips work Detailed Soldier Lists repeats. Needs the 3Ring's Bugfixes and Optimizations - DSL add-on", class'TRF_Settings'.default.bFastDSLRows);
+
+	Group = Page.AddGroup('MCM', "Mod Config Menu");
+	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "Setting tooltips show the first time a page opens and after a setting is re-enabled, wrap wider, and keep the text after a stray less-than sign", class'TRF_Settings'.default.bMCMTooltips);
+
+	Page.ShowSettings();
+}
+
+function Save(MCM_API_SettingsPage Page)
+{
+	bClickFix = ClickBox.GetValue();
+	bUltrawideView = ViewBox.GetValue();
+	bGeoscapeIcons = GeoscapeBox.GetValue();
+	bFastLists = ListsBox.GetValue();
+	bFastDSLRows = DSLBox.GetValue();
+	bMCMTooltips = TooltipBox.GetValue();
+	bSaved = true;
+	SaveConfig();
+	Apply();
+	class'TRF_Settings'.static.ApplyView();
+}
+
+// Reset turns every fix off, as shipped
+function Reset(MCM_API_SettingsPage Page)
+{
+	ClickBox.SetValue(false, true);
+	ViewBox.SetValue(false, true);
+	GeoscapeBox.SetValue(false, true);
+	ListsBox.SetValue(false, true);
+	DSLBox.SetValue(false, true);
+	TooltipBox.SetValue(false, true);
+}

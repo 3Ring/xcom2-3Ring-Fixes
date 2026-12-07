@@ -1,6 +1,0 @@
-// Debug-only log macro: `UWFDbg(msg) logs under the UltrawideFixes category in -config debug builds and expands to nothing in release.
-`if(`isdefined(debug))
-`define UWFDbg(msg) `log(`msg,, 'UltrawideFixes')
-`else
-`define UWFDbg(msg)
-`endif
