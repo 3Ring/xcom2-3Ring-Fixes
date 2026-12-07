@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# XCOM ModBuddy Solution File, Format Version 11.00
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{5DAE07AF-E217-45C1-8DE7-FF99D6011E8A}") = "3RingFixes", "3RingFixes\3RingFixes.x2proj", "{B36BFEEB-E1A1-44BC-BEC3-6CDBC4CB56BD}"
+EndProject
+Project("{5DAE07AF-E217-45C1-8DE7-FF99D6011E8A}") = "3RingFixes_LWOTC", "3RingFixes_LWOTC\3RingFixes_LWOTC.x2proj", "{1AC7F511-8007-4BD7-85F4-0922F6481C5C}"
+EndProject
+Project("{5DAE07AF-E217-45C1-8DE7-FF99D6011E8A}") = "3RingFixes_SSAAT", "3RingFixes_SSAAT\3RingFixes_SSAAT.x2proj", "{3458604A-390B-496D-B9DF-E53CE8943EFE}"
+EndProject
+Project("{5DAE07AF-E217-45C1-8DE7-FF99D6011E8A}") = "3RingFixes_DSL", "3RingFixes_DSL\3RingFixes_DSL.x2proj", "{5B756F3A-76C0-421A-9D0F-C47CA9022A39}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|XCOM 2 = Debug|XCOM 2
+		Default|XCOM 2 = Default|XCOM 2
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B36BFEEB-E1A1-44BC-BEC3-6CDBC4CB56BD}.Debug|XCOM 2.ActiveCfg = Debug|XCOM 2
+		{B36BFEEB-E1A1-44BC-BEC3-6CDBC4CB56BD}.Debug|XCOM 2.Build.0 = Debug|XCOM 2
+		{B36BFEEB-E1A1-44BC-BEC3-6CDBC4CB56BD}.Default|XCOM 2.ActiveCfg = Default|XCOM 2
+		{B36BFEEB-E1A1-44BC-BEC3-6CDBC4CB56BD}.Default|XCOM 2.Build.0 = Default|XCOM 2
+		{1AC7F511-8007-4BD7-85F4-0922F6481C5C}.Debug|XCOM 2.ActiveCfg = Debug|XCOM 2
+		{1AC7F511-8007-4BD7-85F4-0922F6481C5C}.Debug|XCOM 2.Build.0 = Debug|XCOM 2
+		{1AC7F511-8007-4BD7-85F4-0922F6481C5C}.Default|XCOM 2.ActiveCfg = Default|XCOM 2
+		{1AC7F511-8007-4BD7-85F4-0922F6481C5C}.Default|XCOM 2.Build.0 = Default|XCOM 2
+		{3458604A-390B-496D-B9DF-E53CE8943EFE}.Debug|XCOM 2.ActiveCfg = Debug|XCOM 2
+		{3458604A-390B-496D-B9DF-E53CE8943EFE}.Debug|XCOM 2.Build.0 = Debug|XCOM 2
+		{3458604A-390B-496D-B9DF-E53CE8943EFE}.Default|XCOM 2.ActiveCfg = Default|XCOM 2
+		{3458604A-390B-496D-B9DF-E53CE8943EFE}.Default|XCOM 2.Build.0 = Default|XCOM 2
+		{5B756F3A-76C0-421A-9D0F-C47CA9022A39}.Debug|XCOM 2.ActiveCfg = Debug|XCOM 2
+		{5B756F3A-76C0-421A-9D0F-C47CA9022A39}.Debug|XCOM 2.Build.0 = Debug|XCOM 2
+		{5B756F3A-76C0-421A-9D0F-C47CA9022A39}.Default|XCOM 2.ActiveCfg = Default|XCOM 2
+		{5B756F3A-76C0-421A-9D0F-C47CA9022A39}.Default|XCOM 2.Build.0 = Default|XCOM 2
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

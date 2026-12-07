@@ -25,6 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ModPreview.jpg" />
+    <Content Include="ReadMe.txt" />
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Src\3RingFixes_SSAAT\Classes\TRF_SSAATDbg.uci" />
