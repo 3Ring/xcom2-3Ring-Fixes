@@ -67,7 +67,7 @@ function Build(MCM_API_Instance API, int GameMode)
 		DSLBox = Group.AddCheckbox('bFastDSLRows', "Fast Detailed Soldier List rows", "Each row skips work Detailed Soldier Lists repeats", class'TRF_Settings'.default.bFastDSLRows);
 
 	Group = Page.AddGroup('MCM', "Mod Config Menu");
-	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "Setting tooltips show the first time a page opens and after a setting is re-enabled, wrap wider, and keep the text after a stray less-than sign. Applies the next time Mod Config Menu opens", class'TRF_Settings'.default.bMCMTooltips);
+	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "You wouldn't see this if unchecked", class'TRF_Settings'.default.bMCMTooltips);
 
 	Page.ShowSettings();
 }
