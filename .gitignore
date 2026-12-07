@@ -1,3 +1,4 @@
 *.u
 .vs/
 BuildCache/
+*.XCOM_suo
