@@ -49,4 +49,4 @@ The class overrides in `Config/XComEngine.ini` replace `UITacticalHUD_AbilityCon
 
 ## Workshop
 
-Each mod folder's `ReadMe.txt` is its Workshop description: it ships with the mod (AML shows it in its ReadMe tab), and `python .scripts/workshop_bbcode.py <mod>/ReadMe.txt` prints the BBCode to paste into the Workshop page's description (ModBuddy's first upload leaves it empty). Upload from `3RingFixes.XCOM_sln` in ModBuddy (Tools > Publish Mod) after a `build.bat` release build. ModBuddy sends `<SDK>/XComGame/Mods/<title without spaces>`, so link that name to the staged `<SDK>/XComGame/Mods/<mod>` for the upload and remove the link before the next build.
+Each mod folder's `ReadMe.txt` is its Workshop description; it also ships with the mod, where AML shows it in its ReadMe tab. After a `build.bat` release build, `.scripts/workshop_publish.ps1 -Mod <mod> -Tags "..."` (32-bit PowerShell, Steam running) uploads the SDK staging folder with the x2proj title, the ReadMe as BBCode and the tags, creating a private item on first publish. Required items are set on the Workshop page.

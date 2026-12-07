@@ -6,7 +6,7 @@
     <Description>3Ring&apos;s Bugfixes and Optimizations on LWOTC&apos;s own screens: fast Squad Management list and the hook events on LWOTC&apos;s ability bar and End Turn button. Requires 3Ring&apos;s Bugfixes and Optimizations and LWOTC.</Description>
     <Category>local</Category>
     <Tags>war of the chosen, lwotc, ui, bugfix, performance</Tags>
-    <SteamPublishID>0</SteamPublishID>
+    <SteamPublishID>3852223279</SteamPublishID>
     <AssemblyName>3RingFixes_LWOTC</AssemblyName>
     <RootNamespace>3RingFixes_LWOTC</RootNamespace>
     <ProjectGuid>{1ac7f511-8007-4bd7-85f4-0922f6481c5c}</ProjectGuid>

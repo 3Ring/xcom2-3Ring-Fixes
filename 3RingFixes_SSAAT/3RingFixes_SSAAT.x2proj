@@ -6,7 +6,7 @@
     <Description>3Ring&apos;s Bugfixes and Optimizations&apos; fast soldier list for Squad Select At Any Time&apos;s soldier picker. Requires 3Ring&apos;s Bugfixes and Optimizations and Squad Select At Any Time.</Description>
     <Category>local</Category>
     <Tags>war of the chosen, ui, performance</Tags>
-    <SteamPublishID>0</SteamPublishID>
+    <SteamPublishID>3852223408</SteamPublishID>
     <AssemblyName>3RingFixes_SSAAT</AssemblyName>
     <RootNamespace>3RingFixes_SSAAT</RootNamespace>
     <ProjectGuid>{3458604a-390b-496d-b9df-e53ce8943efe}</ProjectGuid>
