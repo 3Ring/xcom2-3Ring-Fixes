@@ -11,7 +11,7 @@ Param(
 # Each add-on extends another mod's classes and reads 3RingFixes' settings, so the compiler needs those sources too (the Build-only
 # +ModEditPackages lines in its Config/XComEngine.ini, which the build strips again afterwards).
 $workshop = Join-Path (Split-Path (Split-Path (Split-Path $gamePath))) "workshop\content\268500"
-$lwotcRepo = if ($env:LWOTC_REPO) { $env:LWOTC_REPO } else { Join-Path $HOME "lwotc" }
+$lwotcRepo = $env:LWOTC_REPO
 $coreSrc = Join-Path $srcDirectory "3RingFixes\Src"
 $addOnSrc = @{
     "3RingFixes_LWOTC" = @((Join-Path $lwotcRepo "LongWarOfTheChosen\Src"), (Join-Path $lwotcRepo "BetterSecondWaveSupport\Src"), $coreSrc)
@@ -49,6 +49,6 @@ try {
 } finally {
     if ($moved) {
         Move-Item $lwotcAside $lwotcStaging
-        Write-Warning "LWOTC's compiled scripts in the SDK were cleaned; run build-lwotc.bat -config compiletest from the lwotc-local checkout to rebuild them."
+        Write-Warning "LWOTC's compiled scripts in the SDK were cleaned; run build-lwotc.bat -config compiletest from the LWOTC checkout to rebuild them."
     }
 }
