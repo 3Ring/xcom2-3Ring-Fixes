@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>c2e8a7d4-3b61-4f0a-8d95-6a1e4b7c0d23</Guid>
+    <Name>Ultrawide Fixes</Name>
+    <Description>Fixes UI clicks also clicking the world behind them at ultrawide resolutions, and sets the ultrawide aspect ratio (replaces WOTC Ultrawide).</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>UltrawideFixes</AssemblyName>
+    <RootNamespace>UltrawideFixes</RootNamespace>
+    <ProjectGuid>{e4a1b9c6-7d25-4c38-b0f1-92d3a8e5c716}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\UltrawideFixes\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComUltrawideFixes.ini" />
+    <Content Include="Src\UltrawideFixes\Classes\UltrawideFixes_Gate.uc" />
+    <Content Include="Src\UltrawideFixes\Classes\UltrawideFixes_TacticalInput.uc" />
+    <Content Include="Src\UltrawideFixes\Classes\UltrawideFixes_HQInput.uc" />
+    <Content Include="Src\UltrawideFixes\Classes\X2DownloadableContentInfo_UltrawideFixes.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>

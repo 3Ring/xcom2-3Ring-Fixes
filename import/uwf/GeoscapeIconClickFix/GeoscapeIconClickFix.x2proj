@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Guid>a7f3d1b8-5e24-4c90-9b6a-3d8e2f1c4a57</Guid>
+    <Name>Geoscape Icon Click Fix</Name>
+    <Description>Stops a click on one Geoscape map icon from opening a neighbouring icon.</Description>
+    <SteamPublishID>0</SteamPublishID>
+    <AssemblyName>GeoscapeIconClickFix</AssemblyName>
+    <RootNamespace>GeoscapeIconClickFix</RootNamespace>
+    <ProjectGuid>{1b9c5e72-84d3-4a06-b7e1-6c2f90a8d435}</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Src\" />
+    <Folder Include="Src\GeoscapeIconClickFix\Classes\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\XComEngine.ini" />
+    <Content Include="Config\XComGeoscapeIconClickFix.ini" />
+    <Content Include="Src\GeoscapeIconClickFix\Classes\GeoscapeIconClickFix_MapListener.uc" />
+    <Content Include="Src\GeoscapeIconClickFix\Classes\X2DownloadableContentInfo_GeoscapeIconClickFix.uc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
+</Project>
