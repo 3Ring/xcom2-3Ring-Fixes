@@ -45,7 +45,7 @@ The class overrides in `Config/XComEngine.ini` replace `UITacticalHUD_AbilityCon
 
 ## Build
 
-`build.bat -mods core|lwotc|ssaat|dsl|all` (`build-debug.bat` for the `*Dbg` log macros), with `XCOM2SDKPATH` and `XCOM2GAMEPATH` set; `X2_SKIP_GAME_COPY=1` leaves builds in the SDK staging folder. The add-ons compile against `3RingFixes/Src` and their target mod's sources: LWOTC from `$env:LWOTC_REPO` (default `an LWOTC checkout`), SSAAT and DSL from their Workshop folders.
+`build.bat -mods core|lwotc|ssaat|dsl|all` (`build-debug.bat` for the `*Dbg` log macros), with `XCOM2SDKPATH` and `XCOM2GAMEPATH` set; `X2MBC_MODS_ROOT=<folder>` sends the builds there instead of the game's `Mods`. Clone with `--recurse-submodules` (the build scripts are the [X2ModBuildCommon](https://github.com/X2CommunityCore/X2ModBuildCommon) submodule). The add-ons compile against `3RingFixes/Src` and their target mod's sources: LWOTC from `$env:LWOTC_REPO` (default `an LWOTC checkout`), SSAAT and DSL from their Workshop folders.
 
 ## Design notes
 

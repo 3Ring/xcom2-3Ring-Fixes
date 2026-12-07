@@ -1,14 +1,13 @@
 Param(
     [string] $srcDirectory, # this repo's root, which holds the 3RingFixes* package folders
     [string] $sdkPath,      # the XCOM 2 WOTC SDK
-    [string] $gamePath,     # the XCOM 2 WOTC game directory (the build copies each finished mod to <gamePath>\XComGame\Mods)
+    [string] $gamePath,     # the XCOM 2 WOTC game directory (the build copies each finished mod to <gamePath>\XComGame\Mods, or to $env:X2MBC_MODS_ROOT when set)
     [string] $config,       # "default" or "debug" (defines the debug symbol, enabling the *Dbg log macros)
     [string] $mods = "core" # comma-separated: core, lwotc, ssaat, dsl, or all
 )
 
 . (Join-Path (Split-Path $MyInvocation.MyCommand.Path) "X2ModBuildCommon\build_common.ps1")
 
-# Set X2_SKIP_GAME_COPY=1 to leave the builds in the SDK staging folder instead of copying them into <gamePath>\XComGame\Mods.
 # Each add-on extends another mod's classes and reads 3RingFixes' settings, so the compiler needs those sources too (the Build-only
 # +ModEditPackages lines in its Config/XComEngine.ini, which the build strips again afterwards).
 $workshop = Join-Path (Split-Path (Split-Path (Split-Path $gamePath))) "workshop\content\268500"
@@ -39,8 +38,8 @@ try {
         $builder.InvokeBuild()
         if ($addOnSrc.ContainsKey($mod)) {
             # The Build-only lines exist only so the compiler builds the other packages first; the game would try to load them.
-            $modsRoot = if ($env:X2_SKIP_GAME_COPY -eq "1") { $sdkPath } else { $gamePath }
-            $ini = Join-Path $modsRoot "XComGame\Mods\$mod\Config\XComEngine.ini"
+            $modsRoot = if ($env:X2MBC_MODS_ROOT) { $env:X2MBC_MODS_ROOT } else { Join-Path $gamePath "XComGame\Mods" }
+            $ini = Join-Path $modsRoot "$mod\Config\XComEngine.ini"
             (Get-Content $ini) | Where-Object { $_ -notmatch "^\+ModEditPackages=(?!$mod`$)|^; Build-only" } | Set-Content $ini
         }
     }
