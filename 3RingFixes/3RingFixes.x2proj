@@ -27,6 +27,7 @@
     <Folder Include="Src\ModConfigMenuAPI\Classes\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ModPreview.jpg" />
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Config\XComThreeRingFixes.ini" />
