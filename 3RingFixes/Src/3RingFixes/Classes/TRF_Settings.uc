@@ -3,14 +3,27 @@
 class TRF_Settings extends Object config(ThreeRingFixes);
 
 var config bool bClickFix;      // TRF_Gate: HUD clicks at ultrawide resolutions stay on the HUD
-var config bool bUltrawideView; // ApplyView: the view keeps its height and widens at the sides, as WOTC Ultrawide sets it
+var config bool bUltrawideView; // ApplyView: the view keeps its height and widens at the sides
 var config bool bGeoscapeIcons; // TRF_GeoscapeListener: a Geoscape icon click opens that icon, not a neighbour
 var config bool bFastLists;     // TRF_ListReuse users: soldier lists keep their rows on sort and return
 var config bool bFastDSLRows;   // 3RingFixes_DSL: Detailed Soldier Lists rows skip redundant work
 var config bool bMCMTooltips;   // TRF_MCMTooltipWatcher: Mod Config Menu tooltips show every time, and wider
 
-// The view's FOV constraint is read from [Engine.LocalPlayer] at startup, so a setting in the ini could not be switched in game. The local player's
-// live value is set instead: MaintainYFOV when on, the ini's value (the class default, MaintainXFOV unless another mod sets it) when off.
+// Whether a mod (an add-on, by its DLC name) is active this session
+static function bool IsModActive(name DLC)
+{
+	local XComOnlineEventMgr EventMgr;
+	local int i;
+
+	EventMgr = `ONLINEEVENTMGR;
+	for (i = 0; i < EventMgr.GetNumDLC(); i++)
+		if (EventMgr.GetDLCNames(i) == DLC)
+			return true;
+	return false;
+}
+
+// The FOV constraint in [Engine.LocalPlayer] is read only at startup, so the local player's live value is set: MaintainYFOV when on,
+// the ini's value (the class default) when off.
 static function ApplyView()
 {
 	local Engine Eng;

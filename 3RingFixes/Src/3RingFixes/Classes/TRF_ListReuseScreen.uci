@@ -1,0 +1,47 @@
+// Shared body of the fast-list overrides (TRF_UIPersonnel_Armory, TRF_UIPersonnel_SquadSelect, TRF_SSAAT_Select, TRF_LW_SquadBarracks):
+// they extend different list classes, so the row-reuse wiring is included as text. Each class adds its own UpdateList.
+var TRF_ListReuse ReuseObj;
+
+simulated function TRF_ListReuse Reuse()
+{
+	if (ReuseObj == none)
+	{
+		ReuseObj = new class'TRF_ListReuse';
+		ReuseObj.Screen = self;
+	}
+	return ReuseObj;
+}
+
+simulated function OnReceiveFocus()
+{
+	Reuse().bReturning = true;
+	super.OnReceiveFocus();
+	Reuse().bReturning = false;
+}
+
+simulated function RefreshData()
+{
+	local float Saved;
+
+	if (!class'TRF_Settings'.default.bFastLists)
+	{
+		super.RefreshData();
+		return;
+	}
+	Saved = Reuse().BeginRefresh();
+	super.RefreshData();
+	Reuse().EndRefresh(Saved);
+}
+
+function SortData()
+{
+	Reuse().PrepareStatusKeys();
+	super.SortData();
+	Reuse().StatusKeys.Length = 0;
+}
+
+// The base comparator reads each unit's status on every comparison; with keys prepared, use those.
+simulated function int SortByStatus(StateObjectReference A, StateObjectReference B)
+{
+	return Reuse().StatusKeys.Length > 0 ? Reuse().CompareStatus(A, B) : super.SortByStatus(A, B);
+}

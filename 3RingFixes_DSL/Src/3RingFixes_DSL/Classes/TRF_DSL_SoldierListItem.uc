@@ -1,12 +1,9 @@
 class TRF_DSL_SoldierListItem extends UIPersonnel_SoldierListItemDetailed;
 `include(3RingFixes_DSL\Classes\3RingFixes_DSLDbg.uci)
 
-// bFastDSLRows (TRF_Settings, the Mod Config Menu toggle): DSL's InitListItem runs UpdateData (via the base class) before
-// AddAdditionalItems has built the slots, so UpdateData's tail (UpdateAdditionalItems + 2x RefreshTooltipText) acts on
-// None slots. Its writes are dropped and re-issued by the UpdateAdditionalItems and RefreshTooltipText calls later in
-// InitListItem, and SetDisabled redoes most tooltip calls. The init-time UpdateAdditionalItems and the second
-// RefreshTooltipText are skipped. The first RefreshTooltipText still runs: skipping both, or running one at the end of
-// InitListItem instead, leaves other tooltip entries after init than DSL does (bond icon entry).
+// bFastDSLRows: DSL's InitListItem runs UpdateData before its slots exist, so UpdateData's tail (UpdateAdditionalItems and two
+// RefreshTooltipText calls) works on None slots and InitListItem redoes it later. The init-time UpdateAdditionalItems and second
+// RefreshTooltipText are skipped; the first RefreshTooltipText still runs, since without it the bond icon's tooltip entry differs from DSL's.
 var bool bSkipTail, bTipRan;
 // Stat sources gathered once per SetUnitStats (see GatherStatSources)
 var bool bGathered;
@@ -43,14 +40,9 @@ simulated function UpdateData()
 		`TRFDSLDbg("optimize: init-time UpdateData, slots not built, skipping its tail");
 		bSkipTail = true;
 		bTipRan = false;
-		super.UpdateData();
-		bSkipTail = false;
 	}
-	else
-	{
-		`TRFDSLDbg("optimize: UpdateData runs unchanged, optimize=" $ class'TRF_Settings'.default.bFastDSLRows $ " slotsBuilt=" $ (Icon_Slot2 != none));
-		super.UpdateData();
-	}
+	super.UpdateData();
+	bSkipTail = false;
 }
 
 function UpdateAdditionalItems(UIPersonnel_SoldierListItem ListItem)
@@ -77,18 +69,14 @@ simulated function RefreshTooltipText()
 	super.RefreshTooltipText();
 }
 
-// bFastDSLRows: DSL's SetUnitStats makes 12 GetUnitStatsValue calls, and each perk/gear add makes CHL's
-// GetUIStatFromAbilities / GetUIStatFromInventory rebuild the earned abilities, the HQ unlock templates and the
-// inventory with their template lookups. The sources are gathered once per SetUnitStats and each stat sums
-// GetUIStatMarkup over them; the code of GetUIStatFromAbilities / GetUIStatFromInventory (CHL) is copied here, and the
-// CHL AddArmoryUIStatMarkups hook (Issue #1605) is still called once per stat.
+// bFastDSLRows: DSL's SetUnitStats makes 12 GetUnitStatsValue calls, each rebuilding the unit's abilities, HQ unlocks and inventory
+// (CHL's GetUIStatFromAbilities / GetUIStatFromInventory). Those sources are gathered once per SetUnitStats and each stat sums over
+// them (that CHL code, copied); CHL's AddArmoryUIStatMarkups hook still runs once per stat.
 
 simulated function SetUnitStats(XComGameState_Unit Unit)
 {
 	if (class'TRF_Settings'.default.bFastDSLRows)
-	{
 		GatherStatSources(Unit);
-	}
 	super.SetUnitStats(Unit);
 	bGathered = false;
 }
@@ -114,9 +102,7 @@ simulated function GatherStatSources(XComGameState_Unit Unit)
 	{
 		AbilityTemplate = AbilityTemplateManager.FindAbilityTemplate(StatSoldierAbilities[i].AbilityName);
 		if (AbilityTemplate != none)
-		{
 			StatAbilityTemplates.AddItem(AbilityTemplate);
-		}
 	}
 	HQ = XComGameState_HeadquartersXCom(`XCOMHISTORY.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom', true));
 	if (HQ != none)
@@ -129,9 +115,7 @@ simulated function GatherStatSources(XComGameState_Unit Unit)
 			{
 				AbilityTemplate = AbilityTemplateManager.FindAbilityTemplate(AbilityUnlockTemplate.AbilityName);
 				if (AbilityTemplate != none)
-				{
 					StatAbilityTemplates.AddItem(AbilityTemplate);
-				}
 			}
 		}
 	}
@@ -155,34 +139,28 @@ simulated function int GetUnitStatsValue(XComGameState_Unit Unit, ECharStatType 
 	local array<X2DownloadableContentInfo> DLCInfos;
 
 	if (!bGathered)
-	{
 		return super.GetUnitStatsValue(Unit, Stat, bAddPerk, bAddGear, bIsMax);
-	}
 
-	if (Stat == eStat_ArmorMitigation )	{ StatValue = int(Unit.GetArmorMitigationForUnitFlag()); }
-	else	 { StatValue = bIsMax ? int(Unit.GetMaxStat(Stat)) : int(Unit.GetCurrentStat(Stat)); }
+	if (Stat == eStat_ArmorMitigation)
+		StatValue = int(Unit.GetArmorMitigationForUnitFlag());
+	else
+		StatValue = bIsMax ? int(Unit.GetMaxStat(Stat)) : int(Unit.GetCurrentStat(Stat));
 
 	if (bAddPerk)
 	{
 		for (i = 0; i < StatAbilityTemplates.Length; ++i)
-		{
 			StatValue += StatAbilityTemplates[i].GetUIStatMarkup(Stat);
-		}
 		DLCInfos = `DLCHOOKMGR.GetDLCInfos('AddArmoryUIStatMarkups');
 		for (i = 0; i < DLCInfos.Length; ++i)
 		{
 			if (DLCInfos[i].AddArmoryUIStatMarkups(Stat, Bonus, StatSoldierAbilities, Unit))
-			{
 				StatValue += Bonus;
-			}
 		}
 	}
 	if (bAddGear)
 	{
 		for (i = 0; i < StatItems.Length; ++i)
-		{
 			StatValue += StatItemTemplates[i].GetUIStatMarkup(Stat, StatItems[i]);
-		}
 	}
 	return StatValue;
 }

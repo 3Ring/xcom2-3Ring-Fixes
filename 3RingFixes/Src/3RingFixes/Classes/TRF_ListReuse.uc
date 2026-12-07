@@ -1,8 +1,6 @@
-// Row reuse for a UIPersonnel soldier list: reconciles the rows with the sorted data instead of destroying and
-// respawning them, and keeps the scroll position the way the base list's rebuild would not. One instance per screen
-// (TRF_UIPersonnel_Armory and the 3RingFixes_LWOTC add-on's squad screen call it from their overrides).
-// Base behaviour being replaced: UIPersonnel.UpdateList = m_kList.ClearItems + PopulateListInstantly (SrcOrig
-// UIPersonnel.uc:373-374).
+// Row reuse for a UIPersonnel soldier list: reconciles the rows with the sorted data instead of the base UpdateList's
+// ClearItems + PopulateListInstantly, and keeps the scroll position the rebuild would lose. One instance per screen, made by
+// the list overrides through TRF_ListReuseScreen.uci.
 class TRF_ListReuse extends Object;
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
@@ -13,7 +11,7 @@ var UIPersonnel Screen;
 var int SeenIndex;
 
 // What UIPersonnel.SortByStatus reads from a unit. Computed once per unit and sort: the base comparator calls
-// GetPersonnelStatus for both units on every comparison (UIPersonnel.uc:608-617).
+// GetPersonnelStatus for both units on every comparison.
 struct StatusKey
 {
 	var int ObjectID;
@@ -39,9 +37,7 @@ var bool bKept;
 // Rows the last Reconcile spawned.
 var array<UIPersonnel_ListItem> NewRows;
 
-// Both calls: Smooth Scrolling's SetThumbAtPercent skips an unchanged percent and animates otherwise
-// (SmoothScrolling_UIScrollbar.uc:52-55), SetPercent sets percent, start and goal at once (:93-98); the vanilla
-// scrollbar calls the Flash thumb only from SetThumbAtPercent (UIScrollbar.uc:73-77, SetPercent :130-137).
+// Both calls: Smooth Scrolling animates SetThumbAtPercent and needs SetPercent to land at once; the vanilla scrollbar moves its thumb only from SetThumbAtPercent.
 function ScrollTo(float Percent)
 {
 	if (Screen.m_kList.Scrollbar != none)
@@ -51,18 +47,10 @@ function ScrollTo(float Percent)
 	}
 }
 
-// Call before the base RefreshData; pass the result to EndRefresh.
-// RefreshData ends with the UIPersonnel_OnSortFinished event (UIPersonnel.uc:319). LWOTC's listener on it
-// (X2EventListener_Headquarters.uc:313-359, priority 90) calls SetThumbAtPercent(SelectedIndex / (ItemCount - 1)) on the
-// list's scrollbar. The base UpdateList removes the scrollbar (UIList.ClearItems :226-230) and the rows added respawn
-// one (UIList.ItemAdded :125, RealizeMaskAndScrollbar :744-748), which the listener then moves. In stock3.launch.log
-// (run with WOTCFilteredMenus) the list ends at the top after a return or sort and the scrollbar object counter advances
-// by 3 per variant (SmoothScrolling_UIScrollbar_2, _5, _8, _11 at :3901, :4428, :4782, :5141). WOTCFilteredMenus
-// ReapplyFilters (X2FMA3UIPersonnelFilterReapplicationListener.uc:26, priority 50, same event) trims m_arrSoldiers and
-// calls UpdateList again (UIFMA3PersonnelFilterPanel.ApplyFilters :52,:59), the likely reason the listener's move is discarded.
-// Its first call on screen open finds no panel yet (:44-50 there), and the first-open scrollbar is at pct -0.0455 in
-// stock3.launch.log:3561. A reconcile keeps its scrollbar, so the listener's move would stick: after the event the
-// position is set again, to the saved percent on a return whose first Reconcile reconciled (bKept), else to the top.
+// Call before the base RefreshData; pass the result to EndRefresh. RefreshData ends with the UIPersonnel_OnSortFinished event, on which
+// LWOTC's listener moves the scrollbar and WOTCFilteredMenus re-applies its filters. A base rebuild makes a fresh scrollbar, so stock ends
+// at the top; a reconcile keeps its scrollbar, so the position is set again after the event: the saved percent on a return whose first
+// Reconcile reconciled (bKept), else the top.
 function float BeginRefresh()
 {
 	bKept = false;
@@ -125,9 +113,9 @@ function bool GetChangedUnits(out array<int> Changed)
 	return true;
 }
 
-// For the screen's SortData, before the base's: with the Status sort, computes each unit's key once. The screen's SortByStatus
-// override then compares through CompareStatus. (Array.Sort calls the delegate in the screen's own context, so the comparator
-// has to be a function of the screen.)
+// For the screen's SortData, before the base's: with fast lists on and the Status sort, computes each unit's key once. The screen's
+// SortByStatus override then compares through CompareStatus. (Array.Sort calls the delegate in the screen's own context, so the
+// comparator has to be a function of the screen.)
 function PrepareStatusKeys()
 {
 	local array<StateObjectReference> Data;
@@ -136,7 +124,7 @@ function PrepareStatusKeys()
 	local XComGameState_Unit Unit;
 
 	StatusKeys.Length = 0;
-	if (Screen.m_eSortType != ePersonnelSoldierSortType_Status)
+	if (!class'TRF_Settings'.default.bFastLists || Screen.m_eSortType != ePersonnelSoldierSortType_Status)
 		return;
 	Data = Screen.GetCurrentData();
 	foreach Data(Ref)
@@ -154,25 +142,19 @@ function PrepareStatusKeys()
 function int CompareStatus(StateObjectReference A, StateObjectReference B)
 {
 	local StatusKey KeyA, KeyB;
+	local int Sign;
 
 	KeyA = StatusKeys[StatusKeys.Find('ObjectID', A.ObjectID)];
 	KeyB = StatusKeys[StatusKeys.Find('ObjectID', B.ObjectID)];
+	Sign = Screen.m_bFlipSort ? -1 : 1;
 	if (KeyA.bShaken != KeyB.bShaken)
-	{
-		if (KeyA.bShaken)
-			return Screen.m_bFlipSort ? -1 : 1;
-		return Screen.m_bFlipSort ? 1 : -1;
-	}
+		return KeyA.bShaken ? Sign : -Sign;
 	if (KeyA.MentalState != KeyB.MentalState)
-	{
-		if (KeyA.MentalState > KeyB.MentalState)
-			return Screen.m_bFlipSort ? -1 : 1;
-		return Screen.m_bFlipSort ? 1 : -1;
-	}
+		return KeyA.MentalState > KeyB.MentalState ? Sign : -Sign;
 	if (KeyA.Status < KeyB.Status)
-		return Screen.m_bFlipSort ? -1 : 1;
+		return Sign;
 	if (KeyA.Status > KeyB.Status)
-		return Screen.m_bFlipSort ? 1 : -1;
+		return -Sign;
 	return 0;
 }
 
@@ -185,6 +167,7 @@ function bool Reconcile()
 	local UIPersonnel_ListItem Row;
 	local int i, j, SelIdx;
 	local bool bFull;
+	local class<UIPersonnel_ListItem> RowClass;
 
 	CurrentData = Screen.GetCurrentData();
 	if (bRefreshing)
@@ -193,16 +176,13 @@ function bool Reconcile()
 	`TRFDbg("Fast lists: Reconcile full=" $ bFull $ " (bForceFull=" $ bForceFull $ " itemCount=" $ Screen.m_kList.itemCount $ " dataLength=" $ CurrentData.Length $ " bReturning=" $ bReturning $ " changedUnits=" $ Changed.Length $ ")");
 	bForceFull = false;
 	NewRows.Length = 0;
-	if (bFull)
-	{
-		SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
-		return false;
-	}
-	bKept = bKept || (bRefreshing && UpdateCalls == 1);
 	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
+	if (bFull)
+		return false;
+	bKept = bKept || (bRefreshing && UpdateCalls == 1);
 
 	SelIdx = Screen.m_kList.SelectedIndex;
-	Screen.m_kList.SetSelectedIndex(-1); // as UIList.ClearItems sets SelectedIndex = -1 (:224)
+	Screen.m_kList.SetSelectedIndex(-1); // as UIList.ClearItems does
 	Screen.HQState = class'UIUtilities_Strategy'.static.GetXComHQ();
 
 	for (i = Screen.m_kList.itemCount - 1; i >= 0; i--)
@@ -216,27 +196,21 @@ function bool Reconcile()
 	{
 		if (FindRow(CurrentData[i].ObjectID) != none)
 			continue;
-		// as UIPersonnel.PopulateListInstantly (UIPersonnel.uc:391-405)
+		// as UIPersonnel.PopulateListInstantly
 		if (Screen.m_eListType == eUIPersonnel_Soldiers || Screen.m_eCurrentTab == eUIPersonnel_Soldiers)
-		{
-			Row = Screen.Spawn(class'UIPersonnel_SoldierListItem', Screen.m_kList.itemContainer);
-			Row.InitListItem(CurrentData[i]);
-			Row.SetDisabled(TutorialDisabled(CurrentData[i]));
-		}
+			RowClass = class'UIPersonnel_SoldierListItem';
 		else if (Screen.m_eListType == eUIPersonnel_Deceased || Screen.m_eCurrentTab == eUIPersonnel_Deceased)
-		{
-			Row = Screen.Spawn(class'UIPersonnel_DeceasedListItem', Screen.m_kList.itemContainer);
-			Row.InitListItem(CurrentData[i]);
-		}
+			RowClass = class'UIPersonnel_DeceasedListItem';
 		else
-		{
-			Row = Screen.Spawn(class'UIPersonnel_ListItem', Screen.m_kList.itemContainer);
-			Row.InitListItem(CurrentData[i]);
-		}
+			RowClass = class'UIPersonnel_ListItem';
+		Row = Screen.Spawn(RowClass, Screen.m_kList.itemContainer);
+		Row.InitListItem(CurrentData[i]);
+		if (RowClass == class'UIPersonnel_SoldierListItem')
+			Row.SetDisabled(TutorialDisabled(CurrentData[i]));
 		NewRows.AddItem(Row);
 	}
 
-	// Put the rows in data order. SwapChildren also swaps the navigator's controls (UIPanel.uc:974-979).
+	// Put the rows in data order. SwapChildren also swaps the navigator's controls.
 	for (i = 0; i < CurrentData.Length; i++)
 	{
 		for (j = i; UIPersonnel_ListItem(Screen.m_kList.GetItem(j)).UnitRef.ObjectID != CurrentData[i].ObjectID; j++) {}
@@ -245,16 +219,14 @@ function bool Reconcile()
 	}
 	Screen.m_kList.RealizeItems();
 
-	// as UIPersonnel.UpdateList (UIPersonnel.uc:376-385)
+	// as UIPersonnel.UpdateList
 	if ((SelIdx < 0 || SelIdx >= Screen.m_kList.itemCount) && Screen.m_kList.itemCount > 0 && `ISCONTROLLERACTIVE)
 		SelIdx = 0;
 	Screen.m_kList.SetSelectedIndex(SelIdx);
 	Screen.m_kList.Navigator.SetSelected(Screen.m_kList.GetItem(SelIdx));
 	Screen.Navigator.SetSelected(Screen.m_kList);
 
-	// a reconcile outside RefreshData (a filter Apply: UIFMA3PersonnelFilterPanel.ApplyFilters(true) calls UpdateData,
-	// SortData, UpdateList, no event) goes to the top, where the fresh scrollbar of a base rebuild starts
-	// (UIList.ClearItems :226-230; pct 0.0000 on open, stock3.launch.log:3485)
+	// a reconcile outside RefreshData (a WOTCFilteredMenus filter Apply) goes to the top, where a base rebuild's fresh scrollbar starts
 	if (!bRefreshing)
 	{
 		`TRFDbg("Fast lists: scroll reset to top (reconcile outside RefreshData)");
@@ -263,7 +235,7 @@ function bool Reconcile()
 	return true;
 }
 
-// The disabled state UIPersonnel.PopulateListInstantly gives a soldier row (UIPersonnel.uc:401).
+// The disabled state UIPersonnel.PopulateListInstantly gives a soldier row.
 function bool TutorialDisabled(StateObjectReference Ref)
 {
 	return !class'XComGameState_HeadquartersXCom'.static.IsObjectiveCompleted('T0_M2_WelcomeToArmory') && Ref != Screen.HQState.TutorialSoldier;

@@ -5,31 +5,32 @@
 class TRF_LWListenerForward extends UIScreenListener abstract;
 
 var string ListenerPath;
-var UIScreenListener Lwotc;
-var bool bLooked;
+var UIScreenListener InnerObj;
+var bool bLoaded;
 
-function UIScreenListener L()
+// LWOTC's listener, loaded on first use; none without LWOTC or that class
+function UIScreenListener Inner()
 {
 	local class<UIScreenListener> ListenerClass;
 
-	if (!bLooked)
+	if (!bLoaded)
 	{
-		bLooked = true;
+		bLoaded = true;
 		ListenerClass = class<UIScreenListener>(DynamicLoadObject(ListenerPath, class'Class', true));
 		if (ListenerClass != none)
-			Lwotc = new ListenerClass;
+			InnerObj = new ListenerClass;
 	}
-	return Lwotc;
+	return InnerObj;
 }
 
 event OnInit(UIScreen Screen)
 {
-	if (L() != none)
-		Lwotc.OnInit(Screen);
+	if (Inner() != none)
+		InnerObj.OnInit(Screen);
 }
 
 event OnReceiveFocus(UIScreen Screen)
 {
-	if (L() != none)
-		Lwotc.OnReceiveFocus(Screen);
+	if (Inner() != none)
+		InnerObj.OnReceiveFocus(Screen);
 }

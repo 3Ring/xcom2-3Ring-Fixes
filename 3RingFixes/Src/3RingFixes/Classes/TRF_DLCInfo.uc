@@ -5,7 +5,7 @@ class TRF_DLCInfo extends X2DownloadableContentInfo;
 
 static event OnPostTemplatesCreated()
 {
-	if (class'TRF_MCM'.static.Active('LongWarOfTheChosen') && !class'TRF_MCM'.static.Active('3RingFixes_LWOTC'))
+	if (class'TRF_Settings'.static.IsModActive('LongWarOfTheChosen') && !class'TRF_Settings'.static.IsModActive('3RingFixes_LWOTC'))
 	{
 		`log("LWOTC is active but 3RingFixes_LWOTC is not",, '3RingFixes');
 		class'TRF_ShellWarning'.static.Cdo().bAddOnMissing = true;

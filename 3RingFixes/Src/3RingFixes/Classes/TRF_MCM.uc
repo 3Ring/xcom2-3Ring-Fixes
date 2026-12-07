@@ -19,19 +19,6 @@ static function Apply()
 	class'TRF_Settings'.default.bMCMTooltips = default.bMCMTooltips;
 }
 
-// Whether a mod (an add-on, by its DLC name) is active this session
-static function bool Active(name DLC)
-{
-	local XComOnlineEventMgr EventMgr;
-	local int i;
-
-	EventMgr = `ONLINEEVENTMGR;
-	for (i = 0; i < EventMgr.GetNumDLC(); i++)
-		if (EventMgr.GetDLCNames(i) == DLC)
-			return true;
-	return false;
-}
-
 function Init(UIScreen Screen)
 {
 	MCM_API(Screen).RegisterClientMod(1, 0, Build);
@@ -58,12 +45,12 @@ function Build(MCM_API_Instance API, int GameMode)
 	Group = Page.AddGroup('Lists', "Soldier lists");
 	// Each add-on's setting and screens show only when that add-on is active
 	Lists = "Armory, Squad Select";
-	if (Active('3RingFixes_LWOTC'))
+	if (class'TRF_Settings'.static.IsModActive('3RingFixes_LWOTC'))
 		Lists $= ", Squad Management";
-	if (Active('3RingFixes_SSAAT'))
+	if (class'TRF_Settings'.static.IsModActive('3RingFixes_SSAAT'))
 		Lists $= ", Squad Select At Any Time's picker";
 	ListsBox = Group.AddCheckbox('bFastLists', "Fast soldier lists", "Sorting, and coming back to the list, reuse its rows instead of rebuilding them: " $ Lists, class'TRF_Settings'.default.bFastLists);
-	if (Active('3RingFixes_DSL'))
+	if (class'TRF_Settings'.static.IsModActive('3RingFixes_DSL'))
 		DSLBox = Group.AddCheckbox('bFastDSLRows', "Fast Detailed Soldier List rows", "Each row skips work Detailed Soldier Lists repeats", class'TRF_Settings'.default.bFastDSLRows);
 
 	Group = Page.AddGroup('MCM', "Mod Config Menu");

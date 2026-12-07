@@ -1,12 +1,7 @@
-// Keeps every Mod Config Menu setting's hover tooltip working while the menu is open. The Mod Config Menu (Workshop 667104300, last released 2020) has two
-// tooltip bugs, both from MCM_SettingBase:
-// - A page's tooltips never show the first time it is displayed: AfterParentPageDisplayed sets them on the row's BG before the BG exists on the Flash side,
-//   so they only work after the page is shown a second time (github.com/andrewgu/ModConfigMenu pull 61).
-// - A setting disabled and enabled again loses its tooltip: SetEditable calls UIMechaListItem.SetDisabled, which removes the BG's tooltip when no reason is
-//   given (issue 42).
-// So a few times a second, each setting row whose BG is ready gets its tooltip set again unless this watcher already set the one it has, which mends both.
-// The tooltip also gets TooltipWidth room (issue 30: the game's 300 wraps a long one into a tall, narrow column), and a "<" that cannot start a tag is escaped:
-// tooltips render as HTML, so "(< 1: dim)" cut the text off at the "<" (Escaped)
+// Keeps Mod Config Menu setting tooltips working while the menu is open. MCM_SettingBase sets a row's tooltip before its BG exists on the Flash side
+// (so a page's tooltips show only from its second display), and SetEditable's SetDisabled drops it. A few times a second, each row whose BG is
+// ready gets its tooltip set again unless this watcher already set it. Tooltips also get TooltipWidth room (the game's 300 makes a tall, narrow
+// column), and a "<" that cannot start a tag is escaped, since tooltips render as HTML and a bare one cuts the text off (Escaped).
 class TRF_MCMTooltipWatcher extends Actor config(ThreeRingFixes);
 
 var config float TooltipWidth;

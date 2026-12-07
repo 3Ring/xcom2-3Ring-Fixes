@@ -19,10 +19,5 @@ simulated function bool TestMouseConsumedByFlash()
 `endif
 		return super.TestMouseConsumedByFlash();
 	}
-	if (m_bConsumedByFlashCached == false)
-	{
-		m_bConsumedByFlash = class'TRF_Gate'.static.Consumed(self);
-		m_bConsumedByFlashCached = true;
-	}
-	return m_bConsumedByFlash;
+	return class'TRF_Gate'.static.Cached(self);
 }

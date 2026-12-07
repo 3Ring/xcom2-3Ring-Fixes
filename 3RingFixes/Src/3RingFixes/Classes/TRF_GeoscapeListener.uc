@@ -1,8 +1,6 @@
-// Geoscape overlap fix. Each map item's Flash clip (GeoscapeEntity_<id>) has a base-game child clip theAnchor: an invisible 50x50 hit box
-// below the icon with no art and no handlers. It hit-tests over a neighbouring item's 3D hologram, so the click gate says "consumed" and the
-// click opens the neighbour instead. Hiding it (_visible=false) removes it from Flash hit-testing; the hologram's 3D pick still clicks and hovers.
-// Items are spawned whenever an entity first needs one (UIStrategyMap.GetMapItem), including after the map opens, and each map entry spawns a
-// new UIStrategyMap; a looping timer on the map screen re-hides every item's theAnchor, so new items are caught within RecheckSeconds.
+// Geoscape icon fix. Each map item's Flash clip has a child clip theAnchor, an invisible 50x50 hit box below the icon that covers a neighbouring
+// item's hologram, so a click there opens the neighbour. Hiding it removes it from Flash hit-testing; the hologram's 3D pick still clicks and hovers.
+// Items spawn whenever an entity first needs one, also after the map opens, so a looping timer re-hides them every RecheckSeconds.
 class TRF_GeoscapeListener extends UIScreenListener config(ThreeRingFixes);
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)

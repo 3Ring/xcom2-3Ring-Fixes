@@ -22,23 +22,11 @@ simulated function bool TestMouseConsumedByFlash()
 `endif
 		return super.TestMouseConsumedByFlash();
 	}
-	if (m_bConsumedByFlashCached == false)
-	{
-		m_bConsumedByFlash = class'TRF_Gate'.static.Consumed(self);
-		m_bConsumedByFlashCached = true;
-	}
-	return m_bConsumedByFlash;
+	return class'TRF_Gate'.static.Cached(self);
 }
 
-// Hooks for other mods, named and shaped like Highlander override events so they could move into it unchanged.
-// Tuple Id = event name, Data[0].b = bOverride (listener sets true to skip vanilla), Data[1].o = context object, then per-event slots.
-// Where the hooked function returns a value, its last slot is a bool holding it (true on entry) that the listener may change; it is read only when bOverride is set.
-// Tuples are cached (one per hook) and reset per call, so listeners must not keep a reference.
-// OverrideTargetingMouseConfirm, OverrideClickToPath, OverrideFreeAimUpdate, OverridePathingUpdate: see the README. Added for the squad planner:
-//   OverrideTargetingMouseConfirm also fires for targeting methods that vanilla's mouse click ignores ([2] bool = vanilla would confirm); only for a world click, never a HUD click.
-//   OverrideActivateLoot          context active XGUnit, [2] int loot ability ObjectID, [3] int primary target ObjectID, [4] bool return. Skips the loot activation.
-//   OverrideClickToAddOrRemoveWaypoint   context active XGUnit. Skips the waypoint edit (waypoint key + right click, waypoint hold, X key).
-//   OverrideEndTurn               context this input; Back/End/Backspace release. Skips the targeting cancel and PerformEndTurn. The HUD button fires it too, from TRF_MouseControls.
+// Hooks for other mods, shaped like Highlander override events (tuple convention in TRF_Hooks; each event's slots in the README).
+// The tuples here are cached, one per hook, and reset per call, so listeners must not keep a reference.
 
 simulated function UITacticalHUD TacticalHUD()
 {

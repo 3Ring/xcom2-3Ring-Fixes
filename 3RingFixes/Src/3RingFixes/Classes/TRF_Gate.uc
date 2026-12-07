@@ -8,7 +8,7 @@ var config float DbgLastK, DbgLastWidth;
 var config bool DbgNoCursor, DbgNoMovie;
 `endif
 
-// The native TestHitPointToFlash reads its point as if the movie were 1920 UI units wide (XComInputBase.uc:203-216 passes m_v2MouseLoc unmapped),
+// The native TestHitPointToFlash reads its point as if the movie were 1920 UI units wide (vanilla passes m_v2MouseLoc unmapped),
 // so on a wide movie (m_v2ScaledDimension.X > 1920) the point is shrunk about the UI centre by 1920 / ScaledDimension.X; identity at 16:9 and narrower.
 static function Vector2D MapPoint(Vector2D P, UIMovie M)
 {
@@ -27,6 +27,17 @@ static function Vector2D MapPoint(Vector2D P, UIMovie M)
 	R.X = 960.0 + (P.X - 960.0) * K;
 	R.Y = 540.0 + (P.Y - 540.0) * K;
 	return R;
+}
+
+// The input classes' TestMouseConsumedByFlash with the fix on: vanilla's per-frame cache around Consumed.
+static function bool Cached(XComInputBase In)
+{
+	if (!In.m_bConsumedByFlashCached)
+	{
+		In.m_bConsumedByFlash = Consumed(In);
+		In.m_bConsumedByFlashCached = true;
+	}
+	return In.m_bConsumedByFlash;
 }
 
 // TestMouseConsumedHelper(Get2DMovie()) with the mapped point; the helper is private so it is reproduced here.

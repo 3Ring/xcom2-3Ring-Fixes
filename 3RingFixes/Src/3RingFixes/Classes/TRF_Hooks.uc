@@ -1,5 +1,6 @@
 // Hook helpers shared by the container and HUD overrides here and by 3RingFixes_LWOTC, so every class that fires an event fires the same tuple.
-// Convention as in TRF_TacticalInput: Id = event name, Data[0].b = bOverride, Data[1].o = context.
+// Tuple convention: Id = event name, Data[0].b = bOverride (a listener sets it to skip vanilla), Data[1].o = context, then per-event slots.
+// Where the hooked function returns a value, its last slot holds it (true on entry); it is read only when bOverride is set.
 class TRF_Hooks extends Object;
 
 // Extra slots follow slot 1; ExtraKinds has one letter each: b bool, i int

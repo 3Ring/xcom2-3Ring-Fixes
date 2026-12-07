@@ -47,6 +47,6 @@ The class overrides in `Config/XComEngine.ini` replace `UITacticalHUD_AbilityCon
 
 `build.bat -mods core|lwotc|ssaat|dsl|all` (`build-debug.bat` for the `*Dbg` log macros), with `XCOM2SDKPATH` and `XCOM2GAMEPATH` set; `X2_SKIP_GAME_COPY=1` leaves builds in the SDK staging folder. The add-ons compile against `3RingFixes/Src` and their target mod's sources: LWOTC from `$env:LWOTC_REPO` (default `an LWOTC checkout`), SSAAT and DSL from their Workshop folders.
 
-## Origins
+## Design notes
 
-Merged on 2026-12-06 from five repos, imported with history (`git log -- import` before the restructure commit): `xcom-ui-click-fix` `planner-hooks-trim` (Ultrawide Fixes with the planner hooks, Geoscape Icon Click Fix), `xcom-ultrawide-fixes-lwotc`, `xcom-fast-soldier-list` `pickers`, `xcom-dsl-fast-rows`, `xcom-mcm-fixes`. Design notes for the list fix: `(local notes)`; the click-through investigation: `(local notes)`.
+List reuse: `(local notes)`. Click-through investigation: `(local notes)`.
