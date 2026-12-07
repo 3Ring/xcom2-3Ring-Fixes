@@ -25,6 +25,7 @@
     <Folder Include="Src\3RingFixes_DSL\Classes\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ModPreview.jpg" />
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Localization\3RingFixes_DSL.int" />
