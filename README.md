@@ -49,4 +49,4 @@ The class overrides in `Config/XComEngine.ini` replace `UITacticalHUD_AbilityCon
 
 ## Workshop
 
-Each mod folder's `ReadMe.txt` is its Workshop description; it also ships with the mod, where AML shows it in its ReadMe tab. After a `build.bat` release build, `.scripts/workshop_publish.ps1 -Mod <mod> -Tags "..."` (32-bit PowerShell, Steam running) uploads the SDK staging folder with the x2proj title, the ReadMe as BBCode and the tags, creating a private item on first publish. Required items are set on the Workshop page.
+Each mod folder's `ReadMe.txt` is its Workshop description (Markdown, converted to BBCode on upload); it also ships with the mod, where AML shows it in its ReadMe tab. `PublishedFileId.ID` holds each item's Workshop ID. Required items are set on the Workshop page.
