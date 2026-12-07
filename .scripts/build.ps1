@@ -38,9 +38,12 @@ try {
         $builder.InvokeBuild()
         if ($addOnSrc.ContainsKey($mod)) {
             # The Build-only lines exist only so the compiler builds the other packages first; the game would try to load them.
+            # The SDK staging copy is stripped too because ModBuddy's Workshop upload sends that folder.
             $modsRoot = if ($env:X2MBC_MODS_ROOT) { $env:X2MBC_MODS_ROOT } else { Join-Path $gamePath "XComGame\Mods" }
-            $ini = Join-Path $modsRoot "$mod\Config\XComEngine.ini"
-            (Get-Content $ini) | Where-Object { $_ -notmatch "^\+ModEditPackages=(?!$mod`$)|^; Build-only" } | Set-Content $ini
+            foreach ($root in @($modsRoot, (Join-Path $sdkPath "XComGame\Mods"))) {
+                $ini = Join-Path $root "$mod\Config\XComEngine.ini"
+                (Get-Content $ini) | Where-Object { $_ -notmatch "^\+ModEditPackages=(?!$mod`$)|^; Build-only" } | Set-Content $ini
+            }
         }
     }
 } finally {
