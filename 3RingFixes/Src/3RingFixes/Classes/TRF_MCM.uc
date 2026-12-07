@@ -1,5 +1,4 @@
-// The Mod Config Menu page: one checkbox per fix. Saved settings live in the player's XComThreeRingFixesSettings.ini, which this mod does not ship,
-// and Apply copies them over TRF_Settings' defaults, which every fix reads.
+// XComThreeRingFixesSettings.ini is not shipped, so bSaved tells whether the player has saved settings at all.
 class TRF_MCM extends Object config(ThreeRingFixesSettings);
 
 var config bool bSaved;
@@ -43,7 +42,6 @@ function Build(MCM_API_Instance API, int GameMode)
 	GeoscapeBox = Group.AddCheckbox('bGeoscapeIcons', "Icon click fix", "A click on a map icon opens that icon instead of a neighbouring one. Applies the next time the Geoscape opens", class'TRF_Settings'.default.bGeoscapeIcons);
 
 	Group = Page.AddGroup('Lists', "Soldier lists");
-	// Each add-on's setting and screens show only when that add-on is active
 	Lists = "Armory, Squad Select";
 	if (class'TRF_Settings'.static.IsModActive('3RingFixes_LWOTC'))
 		Lists $= ", Squad Management";
@@ -59,7 +57,7 @@ function Build(MCM_API_Instance API, int GameMode)
 	Page.ShowSettings();
 }
 
-// Writes the class defaults, which Apply reads, then saves them: an instance SaveConfig writes the ini but is not known to update the defaults
+// Writes the class defaults and uses StaticSaveConfig: an instance SaveConfig writes the ini but is not known to update the defaults, which Apply reads
 function Save(MCM_API_SettingsPage Page)
 {
 	default.bClickFix = ClickBox.GetValue();
@@ -75,7 +73,6 @@ function Save(MCM_API_SettingsPage Page)
 	class'TRF_Settings'.static.ApplyView();
 }
 
-// Reset turns every fix off, as shipped
 function Reset(MCM_API_SettingsPage Page)
 {
 	ClickBox.SetValue(false, true);

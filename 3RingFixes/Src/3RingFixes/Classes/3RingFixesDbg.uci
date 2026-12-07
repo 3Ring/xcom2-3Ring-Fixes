@@ -1,4 +1,3 @@
-// Debug-only log macro: `TRFDbg(msg) logs under the 3RingFixes category in -config debug builds and expands to nothing in release.
 `if(`isdefined(debug))
 `define TRFDbg(msg) `log(`msg,, '3RingFixes')
 `else

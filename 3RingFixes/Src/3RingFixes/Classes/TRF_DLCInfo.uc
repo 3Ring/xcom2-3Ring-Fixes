@@ -1,6 +1,5 @@
-// Add-on check. With LWOTC active and 3RingFixes_LWOTC not, Squad Management has no fast list and the hook events miss LWOTC's own ability bar
-// and End Turn button (other mods' features on those hooks, such as Target Lock Confirm's, stop working there), so TRF_ShellWarning tells the
-// player at the main menu. LWOTC's own list listeners are forwarded by this mod (TRF_LWListenerForward).
+// With LWOTC active and 3RingFixes_LWOTC not, Squad Management has no fast list and the hook events miss LWOTC's own ability bar
+// and End Turn button (other mods' features on those hooks, such as Target Lock Confirm's, stop working there), so the player is warned.
 class TRF_DLCInfo extends X2DownloadableContentInfo;
 
 static event OnPostTemplatesCreated()

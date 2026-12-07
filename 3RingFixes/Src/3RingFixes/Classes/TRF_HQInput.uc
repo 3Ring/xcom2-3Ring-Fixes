@@ -3,7 +3,7 @@ class TRF_HQInput extends XComHeadquartersInput;
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
 
 `if(`isdefined(debug))
-var config bool DbgOffLogged; // debug-log dedup only
+var config bool DbgOffLogged;
 `endif
 
 simulated function bool TestMouseConsumedByFlash()

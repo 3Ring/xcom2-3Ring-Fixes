@@ -1,17 +1,12 @@
-// Row reuse for a UIPersonnel soldier list: reconciles the rows with the sorted data instead of the base UpdateList's
-// ClearItems + PopulateListInstantly, and keeps the scroll position the rebuild would lose. One instance per screen, made by
-// the list overrides through TRF_ListReuseScreen.uci.
 class TRF_ListReuse extends Object;
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
 
 var UIPersonnel Screen;
 
-// History index the list was last built or reconciled at.
 var int SeenIndex;
 
-// What UIPersonnel.SortByStatus reads from a unit. Computed once per unit and sort: the base comparator calls
-// GetPersonnelStatus for both units on every comparison.
+// Computed once per unit and sort: the base comparator calls GetPersonnelStatus for both units on every comparison.
 struct StatusKey
 {
 	var int ObjectID;
@@ -21,23 +16,18 @@ struct StatusKey
 };
 var array<StatusKey> StatusKeys;
 
-// More history frames than this since the last refresh: rebuild everything instead of scanning the frames.
 const MAX_RETURN_FRAMES = 100;
-// True while OnReceiveFocus runs (return from another screen): only then are history changes looked at.
 var bool bReturning;
-// True when the next Reconcile must rebuild every row (the screen's membership changed).
 var bool bForceFull;
 
-// True while RefreshData runs (open, return, sort).
 var bool bRefreshing;
-// Reconcile calls so far in this RefreshData (the first is the base's, later ones come from the event).
+// Only the first Reconcile of a RefreshData is the base's; later ones come from UIPersonnel_OnSortFinished listeners.
 var int UpdateCalls;
-// True if the first Reconcile of this RefreshData reconciled the rows, so the scrollbar is the one the user scrolled.
+// Set when the first Reconcile of a RefreshData kept the rows, so the scrollbar is still the one the user scrolled.
 var bool bKept;
-// Rows the last Reconcile spawned.
 var array<UIPersonnel_ListItem> NewRows;
 
-// Both calls: Smooth Scrolling animates SetThumbAtPercent and needs SetPercent to land at once; the vanilla scrollbar moves its thumb only from SetThumbAtPercent.
+// Both calls are needed: Smooth Scrolling animates SetThumbAtPercent and needs SetPercent to land at once; the vanilla scrollbar moves its thumb only from SetThumbAtPercent.
 function ScrollTo(float Percent)
 {
 	if (Screen.m_kList.Scrollbar != none)
@@ -47,10 +37,9 @@ function ScrollTo(float Percent)
 	}
 }
 
-// Call before the base RefreshData; pass the result to EndRefresh. RefreshData ends with the UIPersonnel_OnSortFinished event, on which
-// LWOTC's listener moves the scrollbar and WOTCFilteredMenus re-applies its filters. A base rebuild makes a fresh scrollbar, so stock ends
-// at the top; a reconcile keeps its scrollbar, so the position is set again after the event: the saved percent on a return whose first
-// Reconcile reconciled (bKept), else the top.
+// RefreshData ends with the UIPersonnel_OnSortFinished event, on which LWOTC's listener moves the scrollbar and WOTCFilteredMenus
+// re-applies its filters. A base rebuild makes a fresh scrollbar, so stock ends at the top; a reconcile keeps its scrollbar, so the
+// position has to be set again after the event.
 function float BeginRefresh()
 {
 	bKept = false;
@@ -66,9 +55,7 @@ function EndRefresh(float Saved)
 	ScrollTo((bReturning && bKept) ? Saved : 0.0);
 }
 
-// Units whose rows may be stale after history frames SeenIndex+1 .. Now: units in a frame, owners of items and other
-// components in a frame, and the bondmates of all of those. Frames are read with GetGameStateFromHistory(i), whose
-// defaults (eReturnType_Reference, bDelta=true) return the delta state holding just the objects frame i changed.
+// GetGameStateFromHistory(i)'s defaults (eReturnType_Reference, bDelta=true) return the delta state holding just the objects frame i changed.
 function bool GetChangedUnits(out array<int> Changed)
 {
 	local XComGameStateHistory History;
@@ -93,7 +80,7 @@ function bool GetChangedUnits(out array<int> Changed)
 			if (Unit != none)
 			{
 				Changed.AddItem(Obj.ObjectID);
-				// bond read from the frame's own copy of the unit
+				// the frame's own copy: a bond broken since then still refreshes the former partner's row
 				if (Unit.HasSoldierBond(BondRef))
 					Changed.AddItem(BondRef.ObjectID);
 			}
@@ -113,9 +100,7 @@ function bool GetChangedUnits(out array<int> Changed)
 	return true;
 }
 
-// For the screen's SortData, before the base's: with fast lists on and the Status sort, computes each unit's key once. The screen's
-// SortByStatus override then compares through CompareStatus. (Array.Sort calls the delegate in the screen's own context, so the
-// comparator has to be a function of the screen.)
+// Array.Sort calls the delegate in the screen's own context, so the comparator has to be a function of the screen.
 function PrepareStatusKeys()
 {
 	local array<StateObjectReference> Data;
@@ -138,7 +123,7 @@ function PrepareStatusKeys()
 	}
 }
 
-// Same ordering as UIPersonnel.SortByStatus.
+// Must order as UIPersonnel.SortByStatus does.
 function int CompareStatus(StateObjectReference A, StateObjectReference B)
 {
 	local StatusKey KeyA, KeyB;
@@ -158,8 +143,7 @@ function int CompareStatus(StateObjectReference A, StateObjectReference B)
 	return 0;
 }
 
-// The screen's UpdateList: true if the rows were reconciled (new rows are in NewRows; the screen finishes them as its base
-// would), false if the screen must do the base's full build (the history index is recorded either way).
+// False means the screen must run its base full build. On true, NewRows still need the per-row pass the screen's base UpdateList gives.
 function bool Reconcile()
 {
 	local array<StateObjectReference> CurrentData;
@@ -182,21 +166,20 @@ function bool Reconcile()
 	bKept = bKept || (bRefreshing && UpdateCalls == 1);
 
 	SelIdx = Screen.m_kList.SelectedIndex;
-	Screen.m_kList.SetSelectedIndex(-1); // as UIList.ClearItems does
+	Screen.m_kList.SetSelectedIndex(-1);
 	Screen.HQState = class'UIUtilities_Strategy'.static.GetXComHQ();
 
 	for (i = Screen.m_kList.itemCount - 1; i >= 0; i--)
 	{
 		Row = UIPersonnel_ListItem(Screen.m_kList.GetItem(i));
 		if (CurrentData.Find('ObjectID', Row.UnitRef.ObjectID) == INDEX_NONE || Changed.Find(Row.UnitRef.ObjectID) != INDEX_NONE)
-			Row.Remove(); // changed units are respawned below
+			Row.Remove();
 	}
 
 	for (i = 0; i < CurrentData.Length; i++)
 	{
 		if (FindRow(CurrentData[i].ObjectID) != none)
 			continue;
-		// as UIPersonnel.PopulateListInstantly
 		if (Screen.m_eListType == eUIPersonnel_Soldiers || Screen.m_eCurrentTab == eUIPersonnel_Soldiers)
 			RowClass = class'UIPersonnel_SoldierListItem';
 		else if (Screen.m_eListType == eUIPersonnel_Deceased || Screen.m_eCurrentTab == eUIPersonnel_Deceased)
@@ -210,7 +193,7 @@ function bool Reconcile()
 		NewRows.AddItem(Row);
 	}
 
-	// Put the rows in data order. SwapChildren also swaps the navigator's controls.
+	// SwapChildren also swaps the navigator's controls.
 	for (i = 0; i < CurrentData.Length; i++)
 	{
 		for (j = i; UIPersonnel_ListItem(Screen.m_kList.GetItem(j)).UnitRef.ObjectID != CurrentData[i].ObjectID; j++) {}
@@ -219,7 +202,6 @@ function bool Reconcile()
 	}
 	Screen.m_kList.RealizeItems();
 
-	// as UIPersonnel.UpdateList
 	if ((SelIdx < 0 || SelIdx >= Screen.m_kList.itemCount) && Screen.m_kList.itemCount > 0 && `ISCONTROLLERACTIVE)
 		SelIdx = 0;
 	Screen.m_kList.SetSelectedIndex(SelIdx);
@@ -235,7 +217,6 @@ function bool Reconcile()
 	return true;
 }
 
-// The disabled state UIPersonnel.PopulateListInstantly gives a soldier row.
 function bool TutorialDisabled(StateObjectReference Ref)
 {
 	return !class'XComGameState_HeadquartersXCom'.static.IsObjectiveCompleted('T0_M2_WelcomeToArmory') && Ref != Screen.HQState.TutorialSoldier;

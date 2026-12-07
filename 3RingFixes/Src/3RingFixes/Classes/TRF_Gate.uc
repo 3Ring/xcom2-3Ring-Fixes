@@ -3,13 +3,11 @@ class TRF_Gate extends Object config(ThreeRingFixes);
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
 
 `if(`isdefined(debug))
-// debug-log dedup state only: the last values logged, so a per-click line repeats only when its value changes
 var config float DbgLastK, DbgLastWidth;
 var config bool DbgNoCursor, DbgNoMovie;
 `endif
 
-// The native TestHitPointToFlash reads its point as if the movie were 1920 UI units wide (vanilla passes m_v2MouseLoc unmapped),
-// so on a wide movie (m_v2ScaledDimension.X > 1920) the point is shrunk about the UI centre by 1920 / ScaledDimension.X; identity at 16:9 and narrower.
+// The native TestHitPointToFlash reads its point as if the movie were 1920 UI units wide, and vanilla passes m_v2MouseLoc unmapped.
 static function Vector2D MapPoint(Vector2D P, UIMovie M)
 {
 	local Vector2D R;
@@ -29,7 +27,6 @@ static function Vector2D MapPoint(Vector2D P, UIMovie M)
 	return R;
 }
 
-// The input classes' TestMouseConsumedByFlash with the fix on: vanilla's per-frame cache around Consumed.
 static function bool Cached(XComInputBase In)
 {
 	if (!In.m_bConsumedByFlashCached)
@@ -40,7 +37,7 @@ static function bool Cached(XComInputBase In)
 	return In.m_bConsumedByFlash;
 }
 
-// TestMouseConsumedHelper(Get2DMovie()) with the mapped point; the helper is private so it is reproduced here.
+// Reproduces TestMouseConsumedHelper with the mapped point because that helper is private.
 static function bool Consumed(XComInputBase In)
 {
 	local Vector2D Pos;

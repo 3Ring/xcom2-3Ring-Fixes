@@ -2,11 +2,11 @@ class TRF_TacticalInput extends XComTacticalInput;
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
 
-// Cached hook tuples, see the hooks at the end of this file
+// One cached tuple per hook, reset per call, so listeners must not keep a reference.
 var XComLWTuple TupleConfirm, TupleClick, TupleFreeAim, TuplePathing, TupleLoot, TupleWaypoint, TupleEndTurn;
 
 `if(`isdefined(debug))
-var config bool DbgOffLogged; // debug-log dedup only
+var config bool DbgOffLogged;
 `endif
 
 simulated function bool TestMouseConsumedByFlash()
@@ -24,9 +24,6 @@ simulated function bool TestMouseConsumedByFlash()
 	}
 	return class'TRF_Gate'.static.Cached(self);
 }
-
-// Hooks for other mods, shaped like Highlander override events (tuple convention in TRF_Hooks; each event's slots in the README).
-// The tuples here are cached, one per hook, and reset per call, so listeners must not keep a reference.
 
 simulated function UITacticalHUD TacticalHUD()
 {
@@ -76,7 +73,6 @@ simulated function bool FreeAimOverridden()
 	return FireOverride(TupleFreeAim, 'OverrideFreeAimUpdate', TacticalHUD().GetTargetingMethod());
 }
 
-// The ActivateAbility call at both success points of ActiveUnit_Moving.ClickLoot (target index 0 for a world click, -1 for a pawn click, as vanilla), which vanilla follows with SetSendGameState(false) and a true return
 simulated function bool ActivateLoot(AvailableAction Action, XComGameStateContext LootContext, int TargetObjectID, int TargetIndex)
 {
 	local bool bResult;
@@ -136,8 +132,8 @@ state ActiveUnit_Moving
 {
 	function bool RMouse(int ActionMask)
 	{
-		// Same condition as vanilla's ClickToPath() branch on release; a swallowed click also drops the hold timer.
-		// A move along waypoints is this same click (the path pawn holds the waypoints); the waypoint-key release only edits waypoints, see OverrideClickToAddOrRemoveWaypoint
+		// Must match vanilla's ClickToPath() condition on release. A move along waypoints is this same click (the path pawn holds the waypoints);
+		// the waypoint-key release only edits waypoints, see OverrideClickToAddOrRemoveWaypoint
 		if ((ActionMask & class'UIUtilities_Input'.const.FXS_ACTION_RELEASE) != 0 && !IsKeyPressed(eTBC_Waypoint)
 			&& m_fRightMouseHoldTime > 0.0 && FireOverride(TupleClick, 'OverrideClickToPath', GetActiveUnit()))
 		{
@@ -154,7 +150,7 @@ state ActiveUnit_Moving
 		return super.Back_Button(ActionMask);
 	}
 
-	// Vanilla's ClickLoot with ActivateAbility replaced by ActivateLoot
+	// A copy of vanilla's ClickLoot with ActivateAbility replaced by ActivateLoot
 	function bool ClickLoot(IMouseInteractionInterface MouseTarget)
 	{
 		local XComUnitPawn kPawn;

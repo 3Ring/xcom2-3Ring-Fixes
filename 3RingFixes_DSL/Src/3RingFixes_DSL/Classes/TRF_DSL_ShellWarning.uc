@@ -1,8 +1,8 @@
-// Main-menu popup when TRF_DSL_DLCInfo found DSL loading after this mod. Same timing and dialog as the Highlander's
-// dependency popups. ScreenClass stays none (filtered in OnInit) so launchers don't count it as a UIShell override.
+// Timing and dialog match the Highlander's dependency popups. ScreenClass stays none (filtered in OnInit) so launchers don't count
+// it as a UIShell override.
 class TRF_DSL_ShellWarning extends UIScreenListener;
 
-var bool bLoadOrderWrong; // set on the class default object by TRF_DSL_DLCInfo
+var bool bLoadOrderWrong;
 var localized string strLoadOrderTitle, strLoadOrderText;
 
 static function TRF_DSL_ShellWarning Cdo()
@@ -14,7 +14,7 @@ event OnInit(UIScreen Screen)
 {
 	if (Cdo().bLoadOrderWrong && UIShell(Screen) != none && UIShell(Screen).DebugMenuContainer == none)
 	{
-		Cdo().bLoadOrderWrong = false; // once per session
+		Cdo().bLoadOrderWrong = false;
 		Screen.SetTimer(2.8f, false, nameof(ShowLoadOrderPopup), self);
 	}
 }

@@ -1,4 +1,3 @@
-// Debug-only log macro: `TRFSADbg(msg) logs under the 3RingFixes_SSAAT category in -config debug builds and expands to nothing in release.
 `if(`isdefined(debug))
 `define TRFSADbg(msg) `log(`msg,, '3RingFixes_SSAAT')
 `else

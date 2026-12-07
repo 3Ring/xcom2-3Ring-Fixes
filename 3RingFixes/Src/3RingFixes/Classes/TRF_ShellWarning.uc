@@ -1,8 +1,8 @@
-// Main-menu popup when TRF_DLCInfo found LWOTC active without 3RingFixes_LWOTC. Same timing and dialog as the
-// Highlander's dependency popups. ScreenClass stays none (filtered in OnInit) so launchers don't count it as a UIShell override.
+// Timing and dialog match the Highlander's dependency popups. ScreenClass stays none (filtered in OnInit) so launchers don't count
+// it as a UIShell override.
 class TRF_ShellWarning extends UIScreenListener;
 
-var bool bAddOnMissing; // set on the class default object by TRF_DLCInfo
+var bool bAddOnMissing;
 var localized string strAddOnTitle, strAddOnText;
 
 static function TRF_ShellWarning Cdo()
@@ -14,7 +14,7 @@ event OnInit(UIScreen Screen)
 {
 	if (Cdo().bAddOnMissing && UIShell(Screen) != none && UIShell(Screen).DebugMenuContainer == none)
 	{
-		Cdo().bAddOnMissing = false; // once per session
+		Cdo().bAddOnMissing = false;
 		Screen.SetTimer(2.8f, false, nameof(ShowAddOnPopup), self);
 	}
 }

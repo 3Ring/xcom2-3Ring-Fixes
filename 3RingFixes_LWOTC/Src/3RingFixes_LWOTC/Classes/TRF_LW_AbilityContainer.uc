@@ -1,5 +1,5 @@
 // LWOTC spawns UITacticalHUD_AbilityContainer_LWExtended itself, so 3RingFixes' override of the base container misses it.
-// Same hook, same tuple: see TRF_AbilityContainer and TRF_Hooks. LWExtended inherits ConfirmAbility unchanged.
+// LWExtended inherits ConfirmAbility unchanged.
 class TRF_LW_AbilityContainer extends UITacticalHUD_AbilityContainer_LWExtended;
 
 simulated public function bool ConfirmAbility(optional AvailableAction AvailableActionInfo)

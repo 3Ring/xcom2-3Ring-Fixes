@@ -1,7 +1,7 @@
-// Load-order check. Config/XComEngine.ini removes DSL's ModClassOverrides line and adds ours, but the removal only works
+// Config/XComEngine.ini removes DSL's ModClassOverrides line and adds ours, but the removal only works
 // when DSL's ini merged first (mod paths load in order, mod folders alphabetically within each). If DSL's line is still
 // there, DSL's row class wins and this mod does nothing. The engine has already read the overrides by now, so they can't
-// be fixed here; TRF_DSL_ShellWarning tells the player at the main menu instead.
+// be fixed here and the player is warned instead.
 class TRF_DSL_DLCInfo extends X2DownloadableContentInfo;
 
 static event OnPostTemplatesCreated()

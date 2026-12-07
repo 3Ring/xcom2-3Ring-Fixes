@@ -1,6 +1,6 @@
-// Geoscape icon fix. Each map item's Flash clip has a child clip theAnchor, an invisible 50x50 hit box below the icon that covers a neighbouring
-// item's hologram, so a click there opens the neighbour. Hiding it removes it from Flash hit-testing; the hologram's 3D pick still clicks and hovers.
-// Items spawn whenever an entity first needs one, also after the map opens, so a looping timer re-hides them every RecheckSeconds.
+// Each map item's Flash clip has a child clip theAnchor, an invisible 50x50 hit box below the icon that covers a neighbouring item's
+// hologram, so a click there opens the neighbour. Hiding it removes it from Flash hit-testing; the hologram's 3D pick still clicks and hovers.
+// Items spawn whenever an entity first needs one, also after the map opens, so hiding has to repeat.
 class TRF_GeoscapeListener extends UIScreenListener config(ThreeRingFixes);
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
@@ -8,7 +8,6 @@ class TRF_GeoscapeListener extends UIScreenListener config(ThreeRingFixes);
 var config float RecheckSeconds;
 
 `if(`isdefined(debug))
-// debug-log dedup state only
 var bool DbgNoMap;
 var string DbgLastSkip;
 `endif

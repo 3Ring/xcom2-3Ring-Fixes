@@ -1,4 +1,3 @@
-// Armory soldier list with fast-list row reuse (TRF_ListReuse). The base UpdateList rebuilds every row, then disables soldiers on covert actions.
 class TRF_UIPersonnel_Armory extends UIPersonnel_Armory;
 
 `include(3RingFixes\Classes\3RingFixesDbg.uci)
@@ -17,7 +16,7 @@ simulated function UpdateList()
 	if (!Reuse().Reconcile())
 	{
 		`TRFDbg("Fast lists: Reconcile fell back to the base full build (Armory UpdateList)");
-		super.UpdateList(); // full build, as base
+		super.UpdateList();
 		return;
 	}
 	Spawned = Reuse().NewRows;

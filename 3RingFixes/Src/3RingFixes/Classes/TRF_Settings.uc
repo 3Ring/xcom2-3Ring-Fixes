@@ -1,15 +1,13 @@
-// Which fixes are on. Each fix ships off (Config/XComThreeRingFixes.ini) and is turned on from the Mod Config Menu page (TRF_MCM), so the mod is opt-in.
-// The hook events other mods listen on (TRF_TacticalInput, TRF_Hooks) are not fixes and always fire.
+// The hook events other mods listen on (TRF_TacticalInput, TRF_Hooks) are not fixes, so no setting gates them.
 class TRF_Settings extends Object config(ThreeRingFixes);
 
-var config bool bClickFix;      // TRF_Gate: HUD clicks at ultrawide resolutions stay on the HUD
-var config bool bUltrawideView; // ApplyView: the view keeps its height and widens at the sides
-var config bool bGeoscapeIcons; // TRF_GeoscapeListener: a Geoscape icon click opens that icon, not a neighbour
-var config bool bFastLists;     // TRF_ListReuse users: soldier lists keep their rows on sort and return
-var config bool bFastDSLRows;   // 3RingFixes_DSL: Detailed Soldier Lists rows skip redundant work
-var config bool bMCMTooltips;   // TRF_MCMTooltipWatcher: Mod Config Menu tooltips show every time, and wider
+var config bool bClickFix;
+var config bool bUltrawideView;
+var config bool bGeoscapeIcons;
+var config bool bFastLists;
+var config bool bFastDSLRows;
+var config bool bMCMTooltips;
 
-// Whether a mod (an add-on, by its DLC name) is active this session
 static function bool IsModActive(name DLC)
 {
 	local XComOnlineEventMgr EventMgr;
@@ -22,8 +20,7 @@ static function bool IsModActive(name DLC)
 	return false;
 }
 
-// The FOV constraint in [Engine.LocalPlayer] is read only at startup, so the local player's live value is set: MaintainYFOV when on,
-// the ini's value (the class default) when off.
+// The FOV constraint in [Engine.LocalPlayer] is read only at startup, so the live local player is set; the class default keeps the ini's value.
 static function ApplyView()
 {
 	local Engine Eng;

@@ -1,11 +1,10 @@
 class TRF_DSL_SoldierListItem extends UIPersonnel_SoldierListItemDetailed;
 `include(3RingFixes_DSL\Classes\3RingFixes_DSLDbg.uci)
 
-// bFastDSLRows: DSL's InitListItem runs UpdateData before its slots exist, so UpdateData's tail (UpdateAdditionalItems and two
-// RefreshTooltipText calls) works on None slots and InitListItem redoes it later. The init-time UpdateAdditionalItems and second
-// RefreshTooltipText are skipped; the first RefreshTooltipText still runs, since without it the bond icon's tooltip entry differs from DSL's.
+// DSL's InitListItem runs UpdateData before its slots exist, so UpdateData's tail (UpdateAdditionalItems and two RefreshTooltipText
+// calls) works on None slots and InitListItem redoes it later. The first RefreshTooltipText still has to run: without it the bond
+// icon's tooltip entry differs from DSL's.
 var bool bSkipTail, bTipRan;
-// Stat sources gathered once per SetUnitStats (see GatherStatSources)
 var bool bGathered;
 var array<SoldierClassAbilityType> StatSoldierAbilities;
 var array<X2AbilityTemplate> StatAbilityTemplates;
@@ -13,7 +12,7 @@ var array<XComGameState_Item> StatItems;
 var array<X2EquipmentTemplate> StatItemTemplates;
 
 `if(`isdefined(debug))
-var bool bLogged; // class default, shared by all rows: one "active" line per session
+var bool bLogged;
 
 function TRF_DSL_SoldierListItem Cdo()
 {
@@ -69,9 +68,9 @@ simulated function RefreshTooltipText()
 	super.RefreshTooltipText();
 }
 
-// bFastDSLRows: DSL's SetUnitStats makes 12 GetUnitStatsValue calls, each rebuilding the unit's abilities, HQ unlocks and inventory
-// (CHL's GetUIStatFromAbilities / GetUIStatFromInventory). Those sources are gathered once per SetUnitStats and each stat sums over
-// them (that CHL code, copied); CHL's AddArmoryUIStatMarkups hook still runs once per stat.
+// DSL's SetUnitStats makes 12 GetUnitStatsValue calls, each rebuilding the unit's abilities, HQ unlocks and inventory
+// (CHL's GetUIStatFromAbilities / GetUIStatFromInventory). The per-stat sum is that CHL code, copied; CHL's
+// AddArmoryUIStatMarkups hook must still run once per stat.
 
 simulated function SetUnitStats(XComGameState_Unit Unit)
 {
