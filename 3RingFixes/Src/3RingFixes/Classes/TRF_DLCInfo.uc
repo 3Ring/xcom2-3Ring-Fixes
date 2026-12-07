@@ -5,17 +5,7 @@ class TRF_DLCInfo extends X2DownloadableContentInfo;
 
 static event OnPostTemplatesCreated()
 {
-	local XComOnlineEventMgr EventMgr;
-	local bool bLWOTC, bAddOn;
-	local int i;
-
-	EventMgr = `ONLINEEVENTMGR;
-	for (i = 0; i < EventMgr.GetNumDLC(); i++)
-	{
-		bLWOTC = bLWOTC || EventMgr.GetDLCNames(i) == 'LongWarOfTheChosen';
-		bAddOn = bAddOn || EventMgr.GetDLCNames(i) == '3RingFixes_LWOTC';
-	}
-	if (bLWOTC && !bAddOn)
+	if (class'TRF_MCM'.static.Active('LongWarOfTheChosen') && !class'TRF_MCM'.static.Active('3RingFixes_LWOTC'))
 	{
 		`log("LWOTC is active but 3RingFixes_LWOTC is not",, '3RingFixes');
 		class'TRF_ShellWarning'.static.Cdo().bAddOnMissing = true;
