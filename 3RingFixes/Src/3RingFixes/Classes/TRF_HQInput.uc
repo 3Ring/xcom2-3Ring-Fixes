@@ -1,6 +1,6 @@
 class TRF_HQInput extends XComHeadquartersInput;
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
+`include(TRF_Dbg.uci)
 
 `if(`isdefined(debug))
 var config bool DbgOffLogged;

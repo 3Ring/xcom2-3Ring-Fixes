@@ -16,7 +16,9 @@ static function XComLWTuple NewTuple(name EventId, Object Context, string ExtraK
 	Tuple.Data[1].Kind = XComLWTVObject;
 	Tuple.Data[1].o = Context;
 	for (i = 0; i < Len(ExtraKinds); i++)
+	{
 		Tuple.Data[2 + i].Kind = Mid(ExtraKinds, i, 1) == "b" ? XComLWTVBool : XComLWTVInt;
+	}
 	return Tuple;
 }
 
@@ -40,7 +42,9 @@ static function bool FireEndTurnClick(UITacticalHUD_MouseControls Panel)
 
 	if (Panel.m_iCurrentSelection != Panel.m_optEndTurn || UITacticalHUD(Panel.screen).m_isMenuRaised
 		|| Panel.ButtonItems[Panel.m_iCurrentSelection].UIState != eUIState_Normal)
+	{
 		return false;
+	}
 	Tuple = NewTuple('OverrideEndTurn', Panel, "");
 	`XEVENTMGR.TriggerEvent('OverrideEndTurn', Tuple, Panel);
 	return Tuple.Data[0].b;

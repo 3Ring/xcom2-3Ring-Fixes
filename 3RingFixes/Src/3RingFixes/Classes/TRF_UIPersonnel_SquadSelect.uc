@@ -1,7 +1,7 @@
 class TRF_UIPersonnel_SquadSelect extends UIPersonnel_SquadSelect;
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
-`include(3RingFixes\Classes\TRF_ListReuseScreen.uci)
+`include(TRF_Dbg.uci)
+`include(TRF_ListReuseScreen.uci)
 
 // Only spawned rows get the base pass: kept rows keep their state, including what other mods set on them after the build
 // (LWOTC disables officers and soldiers in other squads).
@@ -27,7 +27,9 @@ simulated function UpdateList()
 	}
 	Spawned = Reuse().NewRows;
 	if (Spawned.Length == 0)
+	{
 		return;
+	}
 	bAllowWounded = HQState.GetGeneratedMissionData(HQState.MissionRef.ObjectID).Mission.AllowDeployWoundedUnits;
 	MissionState = XComGameState_MissionSite(`XCOMHISTORY.GetGameStateForObjectID(HQState.MissionRef.ObjectID));
 	bHasRankLimits = MissionState.HasRankLimits(MinRank, MaxRank);
@@ -35,6 +37,8 @@ simulated function UpdateList()
 	{
 		Unit = XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(Row.UnitRef.ObjectID));
 		if (HQState.IsUnitInSquad(Row.UnitRef) || !Unit.CanGoOnMission(bAllowWounded) || (bHasRankLimits && (Unit.GetRank() < MinRank || Unit.GetRank() > MaxRank)))
+		{
 			Row.SetDisabled(true);
+		}
 	}
 }

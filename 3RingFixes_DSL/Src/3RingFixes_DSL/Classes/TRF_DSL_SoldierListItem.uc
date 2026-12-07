@@ -1,5 +1,5 @@
 class TRF_DSL_SoldierListItem extends UIPersonnel_SoldierListItemDetailed;
-`include(3RingFixes_DSL\Classes\3RingFixes_DSLDbg.uci)
+`include(TRF_DSLDbg.uci)
 
 // DSL's InitListItem runs UpdateData before its slots exist, so UpdateData's tail (UpdateAdditionalItems and two RefreshTooltipText
 // calls) works on None slots and InitListItem redoes it later. The first RefreshTooltipText still has to run: without it the bond
@@ -75,7 +75,9 @@ simulated function RefreshTooltipText()
 simulated function SetUnitStats(XComGameState_Unit Unit)
 {
 	if (class'TRF_Settings'.default.bFastDSLRows)
+	{
 		GatherStatSources(Unit);
+	}
 	super.SetUnitStats(Unit);
 	bGathered = false;
 }
@@ -101,7 +103,9 @@ simulated function GatherStatSources(XComGameState_Unit Unit)
 	{
 		AbilityTemplate = AbilityTemplateManager.FindAbilityTemplate(StatSoldierAbilities[i].AbilityName);
 		if (AbilityTemplate != none)
+		{
 			StatAbilityTemplates.AddItem(AbilityTemplate);
+		}
 	}
 	HQ = XComGameState_HeadquartersXCom(`XCOMHISTORY.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom', true));
 	if (HQ != none)
@@ -114,7 +118,9 @@ simulated function GatherStatSources(XComGameState_Unit Unit)
 			{
 				AbilityTemplate = AbilityTemplateManager.FindAbilityTemplate(AbilityUnlockTemplate.AbilityName);
 				if (AbilityTemplate != none)
+				{
 					StatAbilityTemplates.AddItem(AbilityTemplate);
+				}
 			}
 		}
 	}
@@ -138,28 +144,40 @@ simulated function int GetUnitStatsValue(XComGameState_Unit Unit, ECharStatType 
 	local array<X2DownloadableContentInfo> DLCInfos;
 
 	if (!bGathered)
+	{
 		return super.GetUnitStatsValue(Unit, Stat, bAddPerk, bAddGear, bIsMax);
+	}
 
 	if (Stat == eStat_ArmorMitigation)
+	{
 		StatValue = int(Unit.GetArmorMitigationForUnitFlag());
+	}
 	else
+	{
 		StatValue = bIsMax ? int(Unit.GetMaxStat(Stat)) : int(Unit.GetCurrentStat(Stat));
+	}
 
 	if (bAddPerk)
 	{
 		for (i = 0; i < StatAbilityTemplates.Length; ++i)
+		{
 			StatValue += StatAbilityTemplates[i].GetUIStatMarkup(Stat);
+		}
 		DLCInfos = `DLCHOOKMGR.GetDLCInfos('AddArmoryUIStatMarkups');
 		for (i = 0; i < DLCInfos.Length; ++i)
 		{
 			if (DLCInfos[i].AddArmoryUIStatMarkups(Stat, Bonus, StatSoldierAbilities, Unit))
+			{
 				StatValue += Bonus;
+			}
 		}
 	}
 	if (bAddGear)
 	{
 		for (i = 0; i < StatItems.Length; ++i)
+		{
 			StatValue += StatItemTemplates[i].GetUIStatMarkup(Stat, StatItems[i]);
+		}
 	}
 	return StatValue;
 }

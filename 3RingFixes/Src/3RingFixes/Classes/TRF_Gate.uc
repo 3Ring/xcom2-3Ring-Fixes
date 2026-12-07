@@ -1,6 +1,6 @@
 class TRF_Gate extends Object config(ThreeRingFixes);
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
+`include(TRF_Dbg.uci)
 
 `if(`isdefined(debug))
 var config float DbgLastK, DbgLastWidth;
@@ -44,13 +44,17 @@ static function bool Consumed(XComInputBase In)
 	local UIMovie Movie;
 
 	if (XComPlayerController(In.Outer).Pres.m_kUIMouseCursor != none)
+	{
 		Pos = XComPlayerController(In.Outer).Pres.m_kUIMouseCursor.m_v2MouseLoc;
+	}
 `if(`isdefined(debug))
 	if ((XComPlayerController(In.Outer).Pres.m_kUIMouseCursor == none) != default.DbgNoCursor)
 	{
 		default.DbgNoCursor = !default.DbgNoCursor;
 		if (default.DbgNoCursor)
+		{
 			`TRFDbg("Click fix: no UI mouse cursor so the point stays 0/0");
+		}
 	}
 `endif
 	Movie = In.Get2DMovie();
@@ -59,7 +63,9 @@ static function bool Consumed(XComInputBase In)
 	{
 		default.DbgNoMovie = !default.DbgNoMovie;
 		if (default.DbgNoMovie)
+		{
 			`TRFDbg("Click fix: no 2D movie so the click is not consumed");
+		}
 	}
 `endif
 	return Movie != none && In.TestHitPointToFlash(MapPoint(Pos, Movie), Movie);

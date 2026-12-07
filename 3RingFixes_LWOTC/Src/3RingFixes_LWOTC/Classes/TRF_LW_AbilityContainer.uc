@@ -8,6 +8,8 @@ simulated public function bool ConfirmAbility(optional AvailableAction Available
 
 	Tuple = class'TRF_Hooks'.static.FireConfirmAbility(self, AvailableActionInfo);
 	if (Tuple.Data[0].b)
+	{
 		return Tuple.Data[4].b;
+	}
 	return super.ConfirmAbility(AvailableActionInfo);
 }

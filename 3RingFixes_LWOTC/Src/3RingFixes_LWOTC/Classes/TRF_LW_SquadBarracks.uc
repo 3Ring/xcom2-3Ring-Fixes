@@ -1,7 +1,7 @@
 // Extends an LWOTC class, so it ships as an add-on.
 class TRF_LW_SquadBarracks extends UIPersonnel_SquadBarracks;
 
-`include(3RingFixes_LWOTC\Classes\3RingFixes_LWOTCDbg.uci)
+`include(TRF_LWDbg.uci)
 
 // A change of squad or view changes the members, so every row is rebuilt.
 var int ListKey;
@@ -43,8 +43,12 @@ simulated function UpdateList()
 		RowAlpha = (SquadState != none && SquadState.IsDeployedOnMission() && !SquadState.IsSoldierOnMission(Row.UnitRef)) ? 30.0 : 100.0;
 		RowDisabled = Reuse().TutorialDisabled(Row.UnitRef) || !CanTransferSoldier(Row.UnitRef);
 		if (Row.Alpha != RowAlpha)
+		{
 			Row.SetAlpha(RowAlpha);
+		}
 		if (Row.IsDisabled != RowDisabled)
+		{
 			Row.SetDisabled(RowDisabled);
+		}
 	}
 }

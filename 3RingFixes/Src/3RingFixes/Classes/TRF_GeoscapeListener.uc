@@ -3,7 +3,7 @@
 // Items spawn whenever an entity first needs one, also after the map opens, so hiding has to repeat.
 class TRF_GeoscapeListener extends UIScreenListener config(ThreeRingFixes);
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
+`include(TRF_Dbg.uci)
 
 var config float RecheckSeconds;
 
@@ -50,7 +50,9 @@ function HideAnchors()
 	foreach Map.ItemContainer.ChildPanels(Item)
 	{
 		if (UIStrategyMapItem(Item) != none && Item.bIsInited)
+		{
 			Item.Movie.SetVariableBool(string(Item.MCPath) $ ".theAnchor._visible", false);
+		}
 		else
 		{
 `if(`isdefined(debug))
@@ -63,7 +65,9 @@ function HideAnchors()
 	{
 		DbgLastSkip = DbgSkips;
 		if (DbgSkips != "")
+		{
 			`TRFDbg("Geoscape icons: skipped panels " $ DbgSkips);
+		}
 	}
 `endif
 }

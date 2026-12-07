@@ -31,7 +31,7 @@
     <Content Include="Config\XComGame.ini" />
     <Content Include="Config\XComThreeRingFixes.ini" />
     <Content Include="Localization\3RingFixes.int" />
-    <Content Include="Src\3RingFixes\Classes\3RingFixesDbg.uci" />
+    <Content Include="Src\3RingFixes\Classes\TRF_Dbg.uci" />
     <Content Include="Src\3RingFixes\Classes\TRF_ListReuseScreen.uci" />
     <Content Include="Src\3RingFixes\Classes\TRF_AbilityContainer.uc" />
     <Content Include="Src\3RingFixes\Classes\TRF_DLCInfo.uc" />

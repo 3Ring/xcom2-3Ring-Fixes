@@ -11,6 +11,8 @@ event OnInit(UIScreen Screen)
 		Page = new class'TRF_MCM';
 		Page.Init(Screen);
 		if (class'TRF_Settings'.default.bMCMTooltips)
+		{
 			Screen.Spawn(class'TRF_MCMTooltipWatcher', Screen);
+		}
 	}
 }

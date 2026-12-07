@@ -26,7 +26,7 @@
   <ItemGroup>
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
-    <Content Include="Src\3RingFixes_SSAAT\Classes\3RingFixes_SSAATDbg.uci" />
+    <Content Include="Src\3RingFixes_SSAAT\Classes\TRF_SSAATDbg.uci" />
     <Content Include="Src\3RingFixes_SSAAT\Classes\TRF_SSAAT_Select.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

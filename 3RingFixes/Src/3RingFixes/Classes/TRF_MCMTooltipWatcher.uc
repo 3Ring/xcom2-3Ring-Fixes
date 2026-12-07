@@ -18,16 +18,22 @@ event Tick(float DeltaTime)
 		return;
 	}
 	if (WorldInfo.RealTimeSeconds < NextCheck)
+	{
 		return;
+	}
 	NextCheck = WorldInfo.RealTimeSeconds + 0.2;
 	foreach AllActors(class'UIMechaListItem', Item)
 	{
 		Setting = MCM_API_Setting(Item);
 		if (Setting == none || Item.BG == none || !Item.BG.bIsInited)
+		{
 			continue;
+		}
 		Tip = Setting.GetHoverTooltip();
 		if (Tip == "" || (Item.BG.bHasTooltip && Mended.Find(Item.BG.CachedTooltipId) != INDEX_NONE))
+		{
 			continue;
+		}
 		Item.BG.SetTooltipText(Escaped(Tip));
 		Widen(Item.BG);
 		Mended.AddItem(Item.BG.CachedTooltipId);
@@ -60,8 +66,12 @@ function Widen(UIPanel P)
 
 	T = P.Movie.Pres.m_kTooltipMgr.TextTooltip;
 	for (i = 0; T != none && i < T.TextTooltipData.Length; i++)
+	{
 		if (T.TextTooltipData[i].ID == P.CachedTooltipId)
+		{
 			T.TextTooltipData[i].maxW = TooltipWidth;
+		}
+	}
 }
 
 defaultproperties

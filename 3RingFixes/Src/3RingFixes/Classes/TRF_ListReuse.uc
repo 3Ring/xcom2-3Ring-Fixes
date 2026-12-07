@@ -1,6 +1,6 @@
 class TRF_ListReuse extends Object;
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
+`include(TRF_Dbg.uci)
 
 var UIPersonnel Screen;
 
@@ -82,12 +82,18 @@ function bool GetChangedUnits(out array<int> Changed)
 				Changed.AddItem(Obj.ObjectID);
 				// the frame's own copy: a bond broken since then still refreshes the former partner's row
 				if (Unit.HasSoldierBond(BondRef))
+				{
 					Changed.AddItem(BondRef.ObjectID);
+				}
 			}
 			else if (XComGameState_Item(Obj) != none)
+			{
 				Changed.AddItem(XComGameState_Item(Obj).OwnerStateObject.ObjectID);
+			}
 			else if (Obj.OwningObjectId > 0)
+			{
 				Changed.AddItem(Obj.OwningObjectId);
+			}
 		}
 	}
 	n = Changed.Length;
@@ -95,7 +101,9 @@ function bool GetChangedUnits(out array<int> Changed)
 	{
 		Unit = XComGameState_Unit(History.GetGameStateForObjectID(Changed[i]));
 		if (Unit != none && Unit.HasSoldierBond(BondRef))
+		{
 			Changed.AddItem(BondRef.ObjectID);
+		}
 	}
 	return true;
 }
@@ -110,7 +118,9 @@ function PrepareStatusKeys()
 
 	StatusKeys.Length = 0;
 	if (!class'TRF_Settings'.default.bFastLists || Screen.m_eSortType != ePersonnelSoldierSortType_Status)
+	{
 		return;
+	}
 	Data = Screen.GetCurrentData();
 	foreach Data(Ref)
 	{
@@ -133,13 +143,21 @@ function int CompareStatus(StateObjectReference A, StateObjectReference B)
 	KeyB = StatusKeys[StatusKeys.Find('ObjectID', B.ObjectID)];
 	Sign = Screen.m_bFlipSort ? -1 : 1;
 	if (KeyA.bShaken != KeyB.bShaken)
+	{
 		return KeyA.bShaken ? Sign : -Sign;
+	}
 	if (KeyA.MentalState != KeyB.MentalState)
+	{
 		return KeyA.MentalState > KeyB.MentalState ? Sign : -Sign;
+	}
 	if (KeyA.Status < KeyB.Status)
+	{
 		return Sign;
+	}
 	if (KeyA.Status > KeyB.Status)
+	{
 		return -Sign;
+	}
 	return 0;
 }
 
@@ -155,14 +173,18 @@ function bool Reconcile()
 
 	CurrentData = Screen.GetCurrentData();
 	if (bRefreshing)
+	{
 		UpdateCalls++;
+	}
 	bFull = bForceFull || Screen.m_kList.itemCount == 0 || CurrentData.Length == 0 || (bReturning && !GetChangedUnits(Changed));
 	`TRFDbg("Fast lists: Reconcile full=" $ bFull $ " (bForceFull=" $ bForceFull $ " itemCount=" $ Screen.m_kList.itemCount $ " dataLength=" $ CurrentData.Length $ " bReturning=" $ bReturning $ " changedUnits=" $ Changed.Length $ ")");
 	bForceFull = false;
 	NewRows.Length = 0;
 	SeenIndex = `XCOMHISTORY.GetCurrentHistoryIndex();
 	if (bFull)
+	{
 		return false;
+	}
 	bKept = bKept || (bRefreshing && UpdateCalls == 1);
 
 	SelIdx = Screen.m_kList.SelectedIndex;
@@ -173,23 +195,35 @@ function bool Reconcile()
 	{
 		Row = UIPersonnel_ListItem(Screen.m_kList.GetItem(i));
 		if (CurrentData.Find('ObjectID', Row.UnitRef.ObjectID) == INDEX_NONE || Changed.Find(Row.UnitRef.ObjectID) != INDEX_NONE)
+		{
 			Row.Remove();
+		}
 	}
 
 	for (i = 0; i < CurrentData.Length; i++)
 	{
 		if (FindRow(CurrentData[i].ObjectID) != none)
+		{
 			continue;
+		}
 		if (Screen.m_eListType == eUIPersonnel_Soldiers || Screen.m_eCurrentTab == eUIPersonnel_Soldiers)
+		{
 			RowClass = class'UIPersonnel_SoldierListItem';
+		}
 		else if (Screen.m_eListType == eUIPersonnel_Deceased || Screen.m_eCurrentTab == eUIPersonnel_Deceased)
+		{
 			RowClass = class'UIPersonnel_DeceasedListItem';
+		}
 		else
+		{
 			RowClass = class'UIPersonnel_ListItem';
+		}
 		Row = Screen.Spawn(RowClass, Screen.m_kList.itemContainer);
 		Row.InitListItem(CurrentData[i]);
 		if (RowClass == class'UIPersonnel_SoldierListItem')
+		{
 			Row.SetDisabled(TutorialDisabled(CurrentData[i]));
+		}
 		NewRows.AddItem(Row);
 	}
 
@@ -198,12 +232,16 @@ function bool Reconcile()
 	{
 		for (j = i; UIPersonnel_ListItem(Screen.m_kList.GetItem(j)).UnitRef.ObjectID != CurrentData[i].ObjectID; j++) {}
 		if (j != i)
+		{
 			Screen.m_kList.ItemContainer.SwapChildren(i, j);
+		}
 	}
 	Screen.m_kList.RealizeItems();
 
 	if ((SelIdx < 0 || SelIdx >= Screen.m_kList.itemCount) && Screen.m_kList.itemCount > 0 && `ISCONTROLLERACTIVE)
+	{
 		SelIdx = 0;
+	}
 	Screen.m_kList.SetSelectedIndex(SelIdx);
 	Screen.m_kList.Navigator.SetSelected(Screen.m_kList.GetItem(SelIdx));
 	Screen.Navigator.SetSelected(Screen.m_kList);
@@ -231,7 +269,9 @@ function UIPersonnel_ListItem FindRow(int UnitID)
 	{
 		Row = UIPersonnel_ListItem(Screen.m_kList.GetItem(i));
 		if (Row.UnitRef.ObjectID == UnitID)
+		{
 			return Row;
+		}
 	}
 	return none;
 }

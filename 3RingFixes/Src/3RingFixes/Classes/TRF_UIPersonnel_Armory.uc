@@ -1,7 +1,7 @@
 class TRF_UIPersonnel_Armory extends UIPersonnel_Armory;
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
-`include(3RingFixes\Classes\TRF_ListReuseScreen.uci)
+`include(TRF_Dbg.uci)
+`include(TRF_ListReuseScreen.uci)
 
 simulated function UpdateList()
 {
@@ -23,6 +23,8 @@ simulated function UpdateList()
 	foreach Spawned(Row)
 	{
 		if (XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(Row.UnitRef.ObjectID)).IsOnCovertAction())
+		{
 			Row.SetDisabled(true);
+		}
 	}
 }

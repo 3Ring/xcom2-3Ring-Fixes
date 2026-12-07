@@ -15,8 +15,12 @@ static function bool IsModActive(name DLC)
 
 	EventMgr = `ONLINEEVENTMGR;
 	for (i = 0; i < EventMgr.GetNumDLC(); i++)
+	{
 		if (EventMgr.GetDLCNames(i) == DLC)
+		{
 			return true;
+		}
+	}
 	return false;
 }
 
@@ -29,9 +33,13 @@ static function ApplyView()
 
 	Eng = class'Engine'.static.GetEngine();
 	if (Eng.GamePlayers.Length == 0 || Eng.GamePlayers[0] == none)
+	{
 		return;
+	}
 	Player = Eng.GamePlayers[0];
 	Wanted = default.bUltrawideView ? AspectRatio_MaintainYFOV : class'LocalPlayer'.default.AspectRatioAxisConstraint;
 	if (Player.AspectRatioAxisConstraint != Wanted)
+	{
 		Player.AspectRatioAxisConstraint = Wanted;
+	}
 }

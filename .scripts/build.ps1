@@ -47,6 +47,6 @@ try {
 } finally {
     if ($moved) {
         Move-Item $lwotcAside $lwotcStaging
-        Write-Host "Note: LWOTC's compiled scripts in the SDK were cleaned; run build-lwotc.bat -config compiletest from the lwotc-local checkout to rebuild them."
+        Write-Warning "LWOTC's compiled scripts in the SDK were cleaned; run build-lwotc.bat -config compiletest from the lwotc-local checkout to rebuild them."
     }
 }

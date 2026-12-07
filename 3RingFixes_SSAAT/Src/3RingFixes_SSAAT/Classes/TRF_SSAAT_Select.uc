@@ -1,7 +1,7 @@
 // Extends an SSAAT class, so it ships as an add-on.
 class TRF_SSAAT_Select extends SSAAT_UIPersonnel_Select;
 
-`include(3RingFixes_SSAAT\Classes\3RingFixes_SSAATDbg.uci)
+`include(TRF_SSAATDbg.uci)
 `include(3RingFixes\Classes\TRF_ListReuseScreen.uci)
 
 // Only spawned rows get the base pass: kept rows keep their state, including what other mods set on them after the build.
@@ -27,6 +27,8 @@ simulated function UpdateList()
 	foreach Spawned(Row)
 	{
 		if (!CanUnitBeSelectedFn(XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(Row.UnitRef.ObjectID)), SlotIndex))
+		{
 			Row.SetDisabled(true);
+		}
 	}
 }

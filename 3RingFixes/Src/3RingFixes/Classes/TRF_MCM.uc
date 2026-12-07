@@ -9,7 +9,9 @@ var MCM_API_Checkbox ClickBox, ViewBox, GeoscapeBox, ListsBox, DSLBox, TooltipBo
 static function Apply()
 {
 	if (!default.bSaved)
+	{
 		return;
+	}
 	class'TRF_Settings'.default.bClickFix = default.bClickFix;
 	class'TRF_Settings'.default.bUltrawideView = default.bUltrawideView;
 	class'TRF_Settings'.default.bGeoscapeIcons = default.bGeoscapeIcons;
@@ -44,12 +46,18 @@ function Build(MCM_API_Instance API, int GameMode)
 	Group = Page.AddGroup('Lists', "Soldier lists");
 	Lists = "Armory, Squad Select";
 	if (class'TRF_Settings'.static.IsModActive('3RingFixes_LWOTC'))
+	{
 		Lists $= ", Squad Management";
+	}
 	if (class'TRF_Settings'.static.IsModActive('3RingFixes_SSAAT'))
+	{
 		Lists $= ", Squad Select At Any Time's picker";
+	}
 	ListsBox = Group.AddCheckbox('bFastLists', "Fast soldier lists", "Sorting, and coming back to the list, reuse its rows instead of rebuilding them: " $ Lists, class'TRF_Settings'.default.bFastLists);
 	if (class'TRF_Settings'.static.IsModActive('3RingFixes_DSL'))
+	{
 		DSLBox = Group.AddCheckbox('bFastDSLRows', "Fast Detailed Soldier List rows", "Each row skips work Detailed Soldier Lists repeats", class'TRF_Settings'.default.bFastDSLRows);
+	}
 
 	Group = Page.AddGroup('MCM', "Mod Config Menu");
 	TooltipBox = Group.AddCheckbox('bMCMTooltips', "Tooltip fix", "You wouldn't see this if unchecked", class'TRF_Settings'.default.bMCMTooltips);
@@ -65,7 +73,9 @@ function Save(MCM_API_SettingsPage Page)
 	default.bGeoscapeIcons = GeoscapeBox.GetValue();
 	default.bFastLists = ListsBox.GetValue();
 	if (DSLBox != none)
+	{
 		default.bFastDSLRows = DSLBox.GetValue();
+	}
 	default.bMCMTooltips = TooltipBox.GetValue();
 	default.bSaved = true;
 	StaticSaveConfig();
@@ -80,6 +90,8 @@ function Reset(MCM_API_SettingsPage Page)
 	GeoscapeBox.SetValue(false, true);
 	ListsBox.SetValue(false, true);
 	if (DSLBox != none)
+	{
 		DSLBox.SetValue(false, true);
+	}
 	TooltipBox.SetValue(false, true);
 }

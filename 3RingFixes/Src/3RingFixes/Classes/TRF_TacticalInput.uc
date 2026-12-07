@@ -1,6 +1,6 @@
 class TRF_TacticalInput extends XComTacticalInput;
 
-`include(3RingFixes\Classes\3RingFixesDbg.uci)
+`include(TRF_Dbg.uci)
 
 // One cached tuple per hook, reset per call, so listeners must not keep a reference.
 var XComLWTuple TupleConfirm, TupleClick, TupleFreeAim, TuplePathing, TupleLoot, TupleWaypoint, TupleEndTurn;
@@ -33,7 +33,9 @@ simulated function UITacticalHUD TacticalHUD()
 simulated function Prepare(out XComLWTuple Tuple, name EventId, Object Context, optional string ExtraKinds)
 {
 	if (Tuple == none)
+	{
 		Tuple = class'TRF_Hooks'.static.NewTuple(EventId, Context, ExtraKinds);
+	}
 	Tuple.Data[0].b = false;
 	Tuple.Data[1].o = Context;
 }
@@ -56,13 +58,19 @@ simulated function bool MouseConfirmOverridden(int ActionMask)
 	local bool bVanillaConfirm;
 
 	if ((ActionMask & class'UIUtilities_Input'.const.FXS_ACTION_RELEASE) == 0)
+	{
 		return false;
+	}
 	TargetingMethod = TacticalHUD().GetTargetingMethod();
 	if (TargetingMethod == none)
+	{
 		return false;
+	}
 	bVanillaConfirm = TargetingMethod.AllowMouseConfirm();
 	if (!bVanillaConfirm && TestMouseConsumedByFlash())
+	{
 		return false;
+	}
 	Prepare(TupleConfirm, 'OverrideTargetingMouseConfirm', TargetingMethod, "b");
 	TupleConfirm.Data[2].b = bVanillaConfirm;
 	return Fire(TupleConfirm);
@@ -83,9 +91,13 @@ simulated function bool ActivateLoot(AvailableAction Action, XComGameStateContex
 	TupleLoot.Data[3].i = TargetObjectID;
 	TupleLoot.Data[4].b = true;
 	if (Fire(TupleLoot))
+	{
 		bResult = TupleLoot.Data[4].b;
+	}
 	else
+	{
 		class'XComGameStateContext_Ability'.static.ActivateAbility(Action, TargetIndex);
+	}
 	LootContext.SetSendGameState(false);
 	return bResult;
 }
@@ -93,7 +105,9 @@ simulated function bool ActivateLoot(AvailableAction Action, XComGameStateContex
 function ClickToAddOrRemoveWaypoint()
 {
 	if (!FireOverride(TupleWaypoint, 'OverrideClickToAddOrRemoveWaypoint', GetActiveUnit()))
+	{
 		super.ClickToAddOrRemoveWaypoint();
+	}
 }
 
 state UsingSecondaryTargetingMethod
@@ -101,14 +115,18 @@ state UsingSecondaryTargetingMethod
 	simulated function bool LMouse(int ActionMask)
 	{
 		if (MouseConfirmOverridden(ActionMask))
+		{
 			return true;
+		}
 		return super.LMouse(ActionMask);
 	}
 
 	simulated function Mouse_CheckForFreeAim()
 	{
 		if (!FreeAimOverridden())
+		{
 			super.Mouse_CheckForFreeAim();
+		}
 	}
 }
 
@@ -117,14 +135,18 @@ state UsingTargetingMethod
 	simulated function bool LMouse(int ActionMask)
 	{
 		if (MouseConfirmOverridden(ActionMask))
+		{
 			return true;
+		}
 		return super.LMouse(ActionMask);
 	}
 
 	simulated function Mouse_CheckForFreeAim()
 	{
 		if (!FreeAimOverridden())
+		{
 			super.Mouse_CheckForFreeAim();
+		}
 	}
 }
 
@@ -146,11 +168,13 @@ state ActiveUnit_Moving
 	function bool Back_Button(int ActionMask)
 	{
 		if ((ActionMask & class'UIUtilities_Input'.const.FXS_ACTION_RELEASE) != 0 && FireOverride(TupleEndTurn, 'OverrideEndTurn', self))
+		{
 			return true;
+		}
 		return super.Back_Button(ActionMask);
 	}
 
-	// A copy of vanilla's ClickLoot with ActivateAbility replaced by ActivateLoot
+	// Copied whole because vanilla calls ActivateAbility inline; ActivateLoot is the only change
 	function bool ClickLoot(IMouseInteractionInterface MouseTarget)
 	{
 		local XComUnitPawn kPawn;
@@ -204,7 +228,9 @@ state ActiveUnit_Moving
 									foreach Action.AvailableTargets(Target)
 									{
 										if (Target.PrimaryTarget.ObjectID == XComGameState_BaseObject(LootableObj).ObjectID)
+										{
 											return ActivateLoot(Action, LootAbilityContext, Target.PrimaryTarget.ObjectID, 0);
+										}
 									}
 								}
 							}
@@ -217,7 +243,9 @@ state ActiveUnit_Moving
 					foreach Action.AvailableTargets(Target)
 					{
 						if (Target.PrimaryTarget.ObjectID == LootUnitState.ObjectID)
+						{
 							return ActivateLoot(Action, LootAbilityContext, Target.PrimaryTarget.ObjectID, -1);
+						}
 					}
 				}
 			}
@@ -229,5 +257,7 @@ state ActiveUnit_Moving
 simulated function Mouse_CheckForPathing()
 {
 	if (!FireOverride(TuplePathing, 'OverridePathingUpdate', GetActiveUnit()))
+	{
 		super.Mouse_CheckForPathing();
+	}
 }

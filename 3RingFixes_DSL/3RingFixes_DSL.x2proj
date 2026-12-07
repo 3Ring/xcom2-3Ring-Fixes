@@ -28,7 +28,7 @@
     <Content Include="Config\XComEngine.ini" />
     <Content Include="Config\XComGame.ini" />
     <Content Include="Localization\3RingFixes_DSL.int" />
-    <Content Include="Src\3RingFixes_DSL\Classes\3RingFixes_DSLDbg.uci" />
+    <Content Include="Src\3RingFixes_DSL\Classes\TRF_DSLDbg.uci" />
     <Content Include="Src\3RingFixes_DSL\Classes\TRF_DSL_DLCInfo.uc" />
     <Content Include="Src\3RingFixes_DSL\Classes\TRF_DSL_ShellWarning.uc" />
     <Content Include="Src\3RingFixes_DSL\Classes\TRF_DSL_SoldierListItem.uc" />
