@@ -3,10 +3,10 @@
 TL;DR: Faster Detailed Soldier Lists rows.
 
 ## Overview
-An add-on for [3Ring's Bugfixes and Optimizations](MAIN_URL): Detailed Soldier Lists Redux rows build with less repeated work. A 23-soldier list builds in ~48 ms instead of ~63. Paired with Fast soldier lists this only happens when first opening the list. Turn it on with Fast DSL rows in Mod Config Menu.
+An add-on for [3Ring's Bugfixes and Optimizations](https://steamcommunity.com/sharedfiles/filedetails/?id=3852212355): Detailed Soldier Lists Redux rows build with less repeated work. A 23-soldier list builds in ~48 ms instead of ~63. Paired with Fast soldier lists this only happens when first opening the list. Turn it on with Fast DSL rows in Mod Config Menu.
 
 ## Requirements
-- [3Ring's Bugfixes and Optimizations](MAIN_URL)
+- [3Ring's Bugfixes and Optimizations](https://steamcommunity.com/sharedfiles/filedetails/?id=3852212355)
 - [Detailed Soldier Lists Redux](https://steamcommunity.com/sharedfiles/filedetails/?id=2832773856)
 
 ## Install / uninstall

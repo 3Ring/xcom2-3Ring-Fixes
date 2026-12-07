@@ -6,7 +6,7 @@
     <Description>Opt-in fixes, each turned on in the Mod Config Menu: UI clicks falling through to the map at ultrawide resolutions, the ultrawide view, Geoscape icon clicks opening a neighbour, slow soldier lists, and Mod Config Menu tooltips. Also gives other mods hook events on tactical input. Requires the Community Highlander and Mod Config Menu.</Description>
     <Category>local</Category>
     <Tags>war of the chosen, ui, bugfix, ultrawide, performance</Tags>
-    <SteamPublishID>0</SteamPublishID>
+    <SteamPublishID>3852212355</SteamPublishID>
     <AssemblyName>3RingFixes</AssemblyName>
     <RootNamespace>3RingFixes</RootNamespace>
     <ProjectGuid>{b36bfeeb-e1a1-44bc-bec3-6cdbc4cb56bd}</ProjectGuid>

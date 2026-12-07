@@ -3,10 +3,10 @@
 TL;DR: 3Ring's Bugfixes and Optimizations on LWOTC's own screens.
 
 ## Overview
-An add-on for [3Ring's Bugfixes and Optimizations](MAIN_URL) that covers the screens Long War of the Chosen replaces. Its fixes follow the main mod's Mod Config Menu settings.
+An add-on for [3Ring's Bugfixes and Optimizations](https://steamcommunity.com/sharedfiles/filedetails/?id=3852212355) that covers the screens Long War of the Chosen replaces. Its fixes follow the main mod's Mod Config Menu settings.
 
 ## Requirements
-- [3Ring's Bugfixes and Optimizations](MAIN_URL)
+- [3Ring's Bugfixes and Optimizations](https://steamcommunity.com/sharedfiles/filedetails/?id=3852212355)
 - [Long War of the Chosen](https://steamcommunity.com/sharedfiles/filedetails/?id=2683996590)
 
 ## Install / uninstall
