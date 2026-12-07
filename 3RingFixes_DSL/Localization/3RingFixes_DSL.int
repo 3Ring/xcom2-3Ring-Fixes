@@ -1,5 +1,3 @@
 [TRF_DSL_ShellWarning]
 strLoadOrderTitle="3Ring's Bugfixes and Optimizations - DSL is inactive"
-strLoadOrderText="3Ring's Bugfixes and Optimizations - DSL is inactive because it is currently loading BEFORE Detailed Soldier Lists Redux.
-
-Details on how to fix in mod description"
+strLoadOrderText="3Ring's Bugfixes and Optimizations - DSL is inactive because it is currently loading BEFORE Detailed Soldier Lists Redux.\n\nDetails on how to fix in mod description"

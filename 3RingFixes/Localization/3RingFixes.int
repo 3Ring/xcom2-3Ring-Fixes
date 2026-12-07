@@ -1,5 +1,3 @@
 [TRF_ShellWarning]
 strAddOnTitle="3Ring's Bugfixes and Optimizations: LWOTC add-on missing"
-strAddOnText="Long War of the Chosen is active but 3Ring's Bugfixes and Optimizations - LWOTC is not, so Squad Management gets no fast list, and mods that use this mod's hooks (such as Target Lock Confirm) do not work on LWOTC's ability bar and End Turn button.
-
-Enable 3Ring's Bugfixes and Optimizations - LWOTC in the launcher."
+strAddOnText="Long War of the Chosen is active but 3Ring's Bugfixes and Optimizations - LWOTC is not, so Squad Management gets no fast list, and mods that use this mod's hooks (such as Target Lock Confirm) do not work on LWOTC's ability bar and End Turn button.\n\nEnable 3Ring's Bugfixes and Optimizations - LWOTC in the launcher."
