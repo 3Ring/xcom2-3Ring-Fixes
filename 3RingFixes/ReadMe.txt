@@ -21,8 +21,8 @@ A collection of fixes and optimizations I add to as I go. Everything is off unti
 - **MCM tooltip fix**: setting tooltips show the first time, wrap wider, and stop cutting off.
 
 ## Add-ons
-- **- LWOTC**: fast Squad Management, and the modder hooks on LWOTC's ability bar.
-- **- SSAAT**: fast lists in Squad Select At Any Time's picker.
+- [**- LWOTC**](https://steamcommunity.com/sharedfiles/filedetails/?id=3852223279): fast Squad Management, and the modder hooks on LWOTC's ability bar.
+- [**- SSAAT**](https://steamcommunity.com/sharedfiles/filedetails/?id=3852223408): fast lists in Squad Select At Any Time's picker.
 
 ## Compatibility
 - Overrides `XComTacticalInput`, `XComHeadquartersInput`, `UITacticalHUD_AbilityContainer`, `UITacticalHUD_MouseControls`, `UIPersonnel_Armory` and `UIPersonnel_SquadSelect`, even with fixes off. Another mod overriding one of those conflicts.
