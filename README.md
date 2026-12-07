@@ -49,4 +49,6 @@ The class overrides in `Config/XComEngine.ini` replace `UITacticalHUD_AbilityCon
 
 ## Workshop
 
+[Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3852212355) · [LWOTC add-on](https://steamcommunity.com/sharedfiles/filedetails/?id=3852223279) · [SSAAT add-on](https://steamcommunity.com/sharedfiles/filedetails/?id=3852223408)
+
 Each mod folder's `ReadMe.txt` is its Workshop description (Markdown, converted to BBCode on upload); it also ships with the mod, where AML shows it in its ReadMe tab. `PublishedFileId.ID` holds each item's Workshop ID. Required items are set on the Workshop page.
